@@ -67,6 +67,7 @@
       "next": "Next project"
     },
     "items": {
+      "dabubble": "Team messenger inspired by Slack – channels, direct messages and threads in real time, with emoji reactions, search and file attachments on a self-hosted server. Just use the guest login to try it out.",
       "join": "Task manager inspired by the Kanban system. Create and organize tasks using drag & drop, assign users and categories.",
       "pollo": "Jump-and-run game based on an object-oriented approach. Help Pepe to find coins and tabasco salsa.",
       "pollapp": "Angular app for creating, sharing and evaluating surveys in real time – powered by Supabase for authentication and data management."

@@ -24,6 +24,15 @@ export class ProjectsComponent {
   projects: Project[] = [
     {
       id: 1,
+      title: 'DABubble',
+      descriptionKey: 'projects.items.dabubble',
+      technologies: ['Angular', 'TypeScript', 'Firebase', 'Node.js', 'Docker'],
+      liveUrl: 'https://dabubble.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/DABubbleNew',
+      imageUrl: 'assets/projects/dabubble.png',
+    },
+    {
+      id: 2,
       title: 'Join',
       descriptionKey: 'projects.items.join',
       technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Firebase'],
@@ -32,7 +41,7 @@ export class ProjectsComponent {
       imageUrl: 'assets/projects/join-kanban.png',
     },
     {
-      id: 2,
+      id: 3,
       title: 'El Pollo Loco',
       descriptionKey: 'projects.items.pollo',
       technologies: ['HTML', 'CSS', 'JavaScript'],
@@ -41,7 +50,7 @@ export class ProjectsComponent {
       imageUrl: 'assets/projects/el-pollo-loco-game.png',
     },
     {
-      id: 3,
+      id: 4,
       title: 'PollApp',
       descriptionKey: 'projects.items.pollapp',
       technologies: ['Angular', 'TypeScript', 'Supabase'],
@@ -61,6 +70,8 @@ export class ProjectsComponent {
     Angular: 'angular.svg',
     Firebase: 'fb.svg',
     Supabase: 'supabase-logo-icon.svg',
+    'Node.js': 'nodejs.svg',
+    Docker: 'docker.svg',
     Git: 'git.svg',
     'REST-API': 'api.svg',
     Scrum: 'scrum.svg',
