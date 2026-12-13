@@ -1,4 +1,4 @@
-<header class="header">
+<header class="header" [class.is-scrolled]="isScrolled">
   <div class="container header__inner">
     <!-- LEFT: Language + Nav (Desktop) -->
     <div class="header__left">
@@ -21,7 +21,7 @@
 
     <!-- RIGHT: Logo -->
     <a class="logo" routerLink="/" (click)="goHome()" aria-label="Home" appAnimateOnScroll animationClass="fade-down">
-      <img src="assets/logo/logo_grau.png" alt="DIMIT Logo" />
+      <img src="assets/logo/kit/web/dimit-logo-animiert.svg" alt="DIMIT Logo" width="160" height="54" />
     </a>
 
     <!-- Burger (Mobile) -->

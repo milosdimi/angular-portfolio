@@ -3,9 +3,12 @@ import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
+export type ProjectCategory = 'frontend' | 'backend';
+
 export interface Project {
   id: number;
   title: string;
+  category: ProjectCategory;
   descriptionKey: string;
   technologies: string[];
   liveUrl: string;
@@ -22,48 +25,100 @@ export interface Project {
 })
 export class ProjectsComponent {
   projects: Project[] = [
+    // ---------- Frontend ----------
     {
       id: 1,
-      title: 'Join',
-      descriptionKey: 'projects.items.join',
-      technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Firebase'],
-      liveUrl: 'https://join.dimit.cc/',
-      githubUrl: 'https://github.com/milosdimi/join-kanban.git',
-      imageUrl: 'assets/projects/join-kanban.png',
+      title: 'DABubble',
+      category: 'frontend',
+      descriptionKey: 'projects.items.dabubble',
+      technologies: ['Angular', 'TypeScript', 'Firebase', 'Node.js', 'Docker'],
+      liveUrl: 'https://dabubble.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/DABubbleNew',
+      imageUrl: 'assets/projects/dabubble.png',
     },
     {
       id: 2,
+      title: 'Join',
+      category: 'frontend',
+      descriptionKey: 'projects.items.join',
+      technologies: ['JavaScript', 'Firebase', 'n8n', 'Claude AI'],
+      liveUrl: 'https://join.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/join-kanban',
+      imageUrl: 'assets/projects/join-kanban.png',
+    },
+    {
+      id: 3,
       title: 'El Pollo Loco',
+      category: 'frontend',
       descriptionKey: 'projects.items.pollo',
       technologies: ['HTML', 'CSS', 'JavaScript'],
       liveUrl: 'https://pollo.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/el_pollo_final',
       imageUrl: 'assets/projects/el-pollo-loco-game.png',
     },
+    // ---------- Backend ----------
     {
-      id: 3,
-      title: 'Pokedex',
-      descriptionKey: 'projects.items.pokedex',
-      technologies: ['HTML', 'CSS', 'JavaScript'],
-      liveUrl: 'https://dex.dimit.cc/',
-      githubUrl: 'https://github.com/milosdimi/pokedex',
-      imageUrl: 'assets/projects/pokedex.png',
+      id: 4,
+      title: 'Videoflix',
+      category: 'backend',
+      descriptionKey: 'projects.items.videoflix',
+      technologies: ['Python', 'Django REST', 'PostgreSQL', 'Redis', 'Docker'],
+      liveUrl: 'https://videoflix.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/videoflex',
+      imageUrl: 'assets/projects/videoflix.png',
     },
+    {
+      id: 5,
+      title: 'Coderr',
+      category: 'backend',
+      descriptionKey: 'projects.items.coderr',
+      technologies: ['Python', 'Django', 'Django REST', 'REST API'],
+      liveUrl: 'https://coderr.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/coderr-backend',
+      imageUrl: 'assets/projects/coderr.png',
+    },
+    {
+      id: 6,
+      title: 'Quizly',
+      category: 'backend',
+      descriptionKey: 'projects.items.quizly',
+      technologies: ['Python', 'Django REST', 'Gemini AI', 'Whisper', 'Linux'],
+      liveUrl: 'https://quizly.dimit.cc/',
+      githubUrl: 'https://github.com/milosdimi/quizly-backend',
+      imageUrl: 'assets/projects/quizly.png',
+    },
+  ];
+
+  /** Both lists, rendered one below the other. */
+  readonly groups: { labelKey: string; items: Project[] }[] = [
+    { labelKey: 'projects.groups.frontend', items: this.projects.filter((p) => p.category === 'frontend') },
+    { labelKey: 'projects.groups.backend', items: this.projects.filter((p) => p.category === 'backend') },
   ];
 
   hoveredProjectId: number | null = null;
   selectedProject: Project | null = null;
+  /** Icon per technology (null = text only). */
   techIconMap: Record<string, string> = {
-    HTML: 'html.svg',
-    CSS: 'css.svg',
-    JavaScript: 'js.svg',
-    TypeScript: 'ts.svg',
-    Angular: 'angular.svg',
-    Firebase: 'fb.svg',
-    Git: 'git.svg',
-    'REST-API': 'api.svg',
-    Scrum: 'scrum.svg',
+    HTML: 'tech/html.svg',
+    CSS: 'tech/css.svg',
+    JavaScript: 'tech/javascript.svg',
+    TypeScript: 'tech/typescript.svg',
+    Angular: 'tech/angular.svg',
+    Firebase: 'tech/firebase.svg',
+    Supabase: 'tech/supabase.svg',
+    'Node.js': 'nodejs.svg',
+    Docker: 'tech/docker.svg',
+    Git: 'tech/git.svg',
+    'REST API': 'tech/rest-api.svg',
+    Python: 'tech/python.svg',
+    Django: 'tech/django.svg',
+    'Django REST': 'tech/django-rest.svg',
+    PostgreSQL: 'tech/postgresql.svg',
+    Redis: 'tech/redis.svg',
+    Linux: 'tech/linux.svg',
+    n8n: 'tech/n8n.svg',
   };
+
 
   trackById(_: number, p: Project): number {
     return p.id;

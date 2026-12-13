@@ -66,7 +66,20 @@ $t-fast: 120ms;
   }
 }
 
-/* LEFT LIST */
+/* LEFT LIST (two groups: Frontend / Backend) */
+.projects-group-label {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $accent;
+
+  &:not(:first-child) {
+    margin-top: 56px;
+  }
+}
+
 .projects-list {
   border-top: 1px solid rgba(120, 215, 195, 0.35);
 }
@@ -172,6 +185,12 @@ $t-fast: 120ms;
 .preview {
   display: grid;
   justify-items: end;
+
+  /* list is longer now -> preview stays visible while scrolling (desktop) */
+  @media (min-width: 901px) {
+    position: sticky;
+    top: 120px;
+  }
 
   @media (max-width: 900px) {
     justify-items: start;
@@ -636,6 +655,7 @@ $t-fast: 120ms;
 /* --- SCROLL ANIMATIONEN --- */
 
 .section-header,
+.projects-group-label,
 .project-item {
   opacity: 0;
   transform: translateY(30px);

@@ -11,8 +11,11 @@
 
     <div class="projects-layout">
       <!-- Left: list -->
-      <div class="projects-list" role="list">
-        @for (project of projects; track trackById($index, project)) {
+      <div class="projects-lists">
+        @for (group of groups; track group.labelKey) {
+        <p class="projects-group-label mono" appAnimateOnScroll animationClass="fade-up">{{ group.labelKey | t }}</p>
+        <div class="projects-list" role="list">
+        @for (project of group.items; track trackById($index, project)) {
         <button class="project-item" type="button" role="listitem"
           (mouseenter)="setHover(project.id)" (mouseleave)="setHover(null)" (focus)="setHover(project.id)"
           (blur)="setHover(null)" (click)="openProject(project)" [class.active]="selectedProject?.id === project.id"
@@ -32,6 +35,8 @@
             </div>
           </div>
         </button>
+        }
+        </div>
         }
       </div>
 

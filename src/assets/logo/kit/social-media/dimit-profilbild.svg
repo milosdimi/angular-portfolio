@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><defs><linearGradient id="bgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E293B"/><stop offset="1" stop-color="#0F172A"/></linearGradient><filter id="glows" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1080" height="1080" fill="url(#bgs)"/><g transform="translate(540 540) scale(7.4) translate(-62 -60)"><g fill="none" stroke="#34D399" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 18 H56 A42 42 0 0 1 56 102 H26 Z" stroke-width="12"/>
+    <path d="M44 46 L57 60 L44 74" stroke-width="9"/>
+    <rect x="63" y="70" width="17" height="9" rx="2" fill="#A7F3D0" stroke="none" filter="url(#glows)"/>
+  </g></g></svg>

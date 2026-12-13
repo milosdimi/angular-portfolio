@@ -11,7 +11,7 @@
     }
   },
   "hero": {
-    "kicker": "Frontend Developer",
+    "kicker": "Fullstack Developer",
     "title": "Milos Dimitrijevic",
     "cta": {
       "work": "Check my work",
@@ -19,19 +19,19 @@
     },
     "marquee": {
       "remote": "Available for remote work",
-      "role": "Frontend Developer",
+      "role": "Fullstack Developer",
       "based": "Based in Kufstein",
       "open": "Open to work",
       "clean": "Clean Code",
       "freelance": "Freelance available",
-      "webdev": "Web Development"
+      "webdev": "Frontend & Backend"
     },
     "scrollDown": "Scroll down"
   },
   "about": {
     "kicker": "Who I Am",
     "title": "About me",
-    "text": "I am a passionate frontend and web developer focused on modern, performant and user-friendly web applications.",
+    "text": "I'm a passionate fullstack developer: on the frontend I build modern, user-friendly interfaces with Angular, on the backend robust REST APIs with Python and Django – from the data model to deployment.",
     "imageAlt": "Profile photo of Milos Dimitrijevic",
     "facts": {
       "location": "Kufstein, Tyrol – open to remote work",
@@ -42,8 +42,13 @@
   "skills": {
     "kicker": "Technologies",
     "title": "Skill Set",
-    "p1": "I work with modern frontend technologies and focus on clean structure, performance, and user-friendly UI/UX.",
+    "p1": "I work with modern frontend and backend technologies and focus on clean structure, performance, security and user-friendly UI/UX.",
     "p2": "I see new tools not as a hurdle but as a chance — I keep learning and adapt quickly.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tools & Workflow"
+    },
     "cta": {
       "title": "You need another",
       "skill": "skill",
@@ -61,15 +66,22 @@
     "title": "Featured Projects",
     "description": "Explore a selection of my work here — interact with projects to see my skills in action.",
     "more": "Want to see more projects?",
+    "groups": {
+      "frontend": "Frontend Projects",
+      "backend": "Backend Projects"
+    },
     "modal": {
       "question": "What is this project about?",
       "live": "Live Test",
       "next": "Next project"
     },
     "items": {
-      "join": "Task manager inspired by the Kanban system. Create and organize tasks using drag & drop, assign users and categories.",
-      "pollo": "Jump-and-run game based on an object-oriented approach. Help Pepe to find coins and tabasco salsa.",
-      "pokedex": "Interactive Pokédex app built with the public Pokémon API. Browse, search and explore with dynamic loading, clean UI and responsive design."
+      "dabubble": "Team messenger inspired by Slack – channels, direct messages and threads in real time, with emoji reactions, search and file attachments on a self-hosted server. Just use the guest login to try it out.",
+      "join": "Kanban tool for project management with an AI ticket inbox: requests sent by email are automatically turned into tickets via n8n and Claude AI. Organize tasks with drag & drop – with guest login to try it out.",
+      "pollo": "Jump-and-run game in the browser – object-oriented JavaScript with canvas, collisions and an end boss. Help Pepe find coins and tabasco.",
+      "videoflix": "Netflix-style streaming platform – my REST backend built with Django: sign-up with activation email, JWT login in HttpOnly cookies and automatic video conversion to HLS (480p–1080p) with FFmpeg in a background worker. Runs fully in Docker with PostgreSQL and Redis.",
+      "coderr": "Freelancer platform for developers – REST API built with Django REST Framework: offers with three packages, orders and reviews, token authentication, filters and role-based permissions. Guest logins are available for testing.",
+      "quizly": "Turns YouTube videos into quizzes: the backend downloads the audio, transcribes it locally with Whisper AI and lets Gemini write 10 questions. JWT login in HttpOnly cookies, hosted on my own Ubuntu server (Nginx + Gunicorn)."
     }
   },
   "references": {
@@ -91,7 +103,7 @@
     "titleLine1": "Let's work",
     "titleLine2": "together",
     "headline": "Got a problem to solve?",
-    "text": "Need a Frontend developer?",
+    "text": "Need a fullstack developer?",
     "accent": "Let’s talk!",
     "fields": {
       "name": {
@@ -130,7 +142,7 @@
   },
   "footer": {
     "logoAlt": "Logo",
-    "role": "Web Developer",
+    "role": "Fullstack Developer",
     "location": "Kufstein, Austria",
     "email": "Email",
     "legal": "Legal Notice",
@@ -156,7 +168,7 @@
       "status": "Status"
     },
     "operator": "Milos Dimitrijevic<br />Feldgasse 70, 6330 Kufstein<br />Austria",
-    "phone": "Phone: 06642178313",
+    "phone": "Phone: +43 664 2178313",
     "uid": "VAT ID: ATU 79325758",
     "authority": "Trade authority: Bezirkshauptmannschaft Kufstein",
     "profession": "Profession: Web Developer",
@@ -185,8 +197,8 @@
       "retention": "Retention period",
       "changes": "Changes to this privacy policy"
     },
-    "controller": "Milos Dimitrijevic<br />Kufstein, Austria<br />Phone: 06642178313",
-    "general": "Protecting your personal data is important to me. I process data only on the basis of legal provisions (in particular GDPR and TKG 2003).",
+    "controller": "Milos Dimitrijevic<br />Kufstein, Austria<br />Phone: +43 664 2178313",
+    "general": "Protecting your personal data is important to me. I process data only on the basis of legal provisions (in particular GDPR, the Austrian DSG and TKG 2021).",
     "logs": "When visiting this website, the hosting provider automatically collects information (e.g. IP address, date and time, accessed page/file, data transfer amount, browser/version, operating system and referrer URL).",
     "logsLegal": "Processing is carried out to ensure technical operation, error analysis and protection against misuse/attacks. Legal basis is Art. 6(1)(f) GDPR (legitimate interest).",
     "contact": "If you contact me by email or via the contact form, your details are processed to handle the request. Data is not shared without your consent.",

@@ -1,0 +1,51 @@
+# Automatic deployment of dimit.cc
+# Every push to "main" -> build Angular -> upload via FTPS to Namecheap (public_html).
+#
+# Needed GitHub secret (Settings -> Secrets and variables -> Actions):
+#   FTP_PASSWORD  = password of the cPanel FTP account autoupdate@dimit.cc
+#
+# Safe for files that are only on the server (e.g. /api/sendMail.php):
+# the action only deletes files it uploaded itself (tracked in .ftp-deploy-sync-state.json).
+
+name: Deploy dimit.cc
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual start in the "Actions" tab
+
+concurrency:
+  group: deploy-dimit-cc
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (production)
+        run: npx ng build --configuration production
+
+      - name: Upload to Namecheap (FTPS)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftp.dimit.cc
+          username: autoupdate@dimit.cc
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/portfolio/browser/
+          # FTP account root is already /home/dimiogei/public_html
+          server-dir: ./
