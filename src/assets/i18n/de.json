@@ -11,7 +11,7 @@
     }
   },
   "hero": {
-    "kicker": "Frontend Entwickler",
+    "kicker": "Fullstack-Entwickler",
     "title": "Milos Dimitrijevic",
     "cta": {
       "work": "Meine Projekte",
@@ -19,19 +19,19 @@
     },
     "marquee": {
       "remote": "Verfügbar für Remote-Arbeit",
-      "role": "Frontend Entwickler",
+      "role": "Fullstack-Entwickler",
       "based": "Ansässig in Kufstein",
       "open": "Offen für Jobs",
       "clean": "Clean Code",
       "freelance": "Freelance verfügbar",
-      "webdev": "Webentwicklung"
+      "webdev": "Frontend & Backend"
     },
     "scrollDown": "Nach unten scrollen"
   },
   "about": {
     "kicker": "Wer ich bin",
     "title": "Über mich",
-    "text": "Ich bin ein leidenschaftlicher Frontend- und Webentwickler mit Fokus auf moderne, performante und nutzerfreundliche Webanwendungen.",
+    "text": "Ich bin ein leidenschaftlicher Fullstack-Entwickler: Im Frontend baue ich moderne, nutzerfreundliche Oberflächen mit Angular, im Backend robuste REST-APIs mit Python und Django – vom Datenmodell bis zum Deployment.",
     "imageAlt": "Profilbild von Milos Dimitrijevic",
     "facts": {
       "location": "Kufstein, Tirol – offen für Remote-Arbeit",
@@ -42,7 +42,7 @@
   "skills": {
     "kicker": "Technologien",
     "title": "Skill Set",
-    "p1": "Ich arbeite mit modernen Frontend-Technologien und lege großen Wert auf saubere Strukturen, Performance und nutzerfreundliches UI/UX.",
+    "p1": "Ich arbeite mit modernen Technologien im Frontend und Backend und lege großen Wert auf saubere Strukturen, Performance, Sicherheit und nutzerfreundliches UI/UX.",
     "p2": "Neue Tools sehe ich nicht als Hürde, sondern als Chance – ich lerne kontinuierlich dazu und passe mich schnell an.",
     "cta": {
       "title": "Du brauchst noch einen",
@@ -92,7 +92,7 @@
     "titleLine1": "Lass uns",
     "titleLine2": "zusammen arbeiten",
     "headline": "Hast du ein Problem zu lösen?",
-    "text": "Du brauchst einen Frontend Developer?",
+    "text": "Du brauchst einen Fullstack-Entwickler?",
     "accent": "Lass uns reden!",
     "fields": {
       "name": {
@@ -131,7 +131,7 @@
   },
   "footer": {
     "logoAlt": "Logo",
-    "role": "Web Developer",
+    "role": "Fullstack-Entwickler",
     "location": "Kufstein, Austria",
     "email": "Email",
     "legal": "Impressum",
@@ -157,7 +157,7 @@
       "status": "Stand"
     },
     "operator": "Milos Dimitrijevic<br />Feldgasse 70, 6330 Kufstein<br />Österreich",
-    "phone": "Telefon: 06642178313",
+    "phone": "Telefon: +43 664 2178313",
     "uid": "UID-Nr.: ATU 79325758",
     "authority": "Gewerbeaufsichtbehörde: Bezirkshauptmannschaft Kufstein",
     "profession": "Berufsbezeichnung: Web Developer",
@@ -186,8 +186,8 @@
       "retention": "Speicherdauer",
       "changes": "Änderungen dieser Datenschutzerklärung"
     },
-    "controller": "Milos Dimitrijevic<br />Kufstein, Österreich<br />Telefon: 06642178313",
-    "general": "Der Schutz Ihrer personenbezogenen Daten ist mir wichtig. Ich verarbeite Daten nur auf Grundlage der gesetzlichen Bestimmungen (insbesondere DSGVO und TKG 2003).",
+    "controller": "Milos Dimitrijevic<br />Kufstein, Österreich<br />Telefon: +43 664 2178313",
+    "general": "Der Schutz Ihrer personenbezogenen Daten ist mir wichtig. Ich verarbeite Daten nur auf Grundlage der gesetzlichen Bestimmungen (insbesondere DSGVO, DSG und TKG 2021).",
     "logs": "Beim Besuch dieser Website werden durch den Hosting-Provider automatisch Informationen erfasst (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite/Datei, übertragene Datenmenge, Browser/Version, Betriebssystem sowie Referrer-URL).",
     "logsLegal": "Die Verarbeitung erfolgt zur Sicherstellung des technischen Betriebs, zur Fehleranalyse und zur Abwehr von Missbrauch/Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).",
     "contact": "Wenn Sie mich per E-Mail oder über das Kontaktformular kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet. Eine Weitergabe erfolgt nicht ohne Ihre Einwilligung.",

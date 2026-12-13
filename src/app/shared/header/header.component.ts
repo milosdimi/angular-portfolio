@@ -13,8 +13,15 @@ import { AnimateOnScrollDirective } from '../directives/animate-on-scroll.direct
 })
 export class HeaderComponent {
   menuOpen = false;
+  isScrolled = false;
 
   constructor(private router: Router, private i18n: TranslationService) {}
+
+  /** Adds a blurred background as soon as the page is scrolled. */
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.isScrolled = window.scrollY > 10;
+  }
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;

@@ -28,6 +28,19 @@
       rgba(0, 0, 0, 0.62) 20%,
       rgba(0, 0, 0, 0) 100%
     );
+    transition: background-color 200ms ease, backdrop-filter 200ms ease;
+  }
+
+  /* scrolled: blur on ::before (NOT on .header itself,
+     otherwise the fixed mobile menu would be positioned wrong) */
+  &.is-scrolled::before {
+    background: rgba(28, 28, 28, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  &.is-scrolled::after {
+    height: 1px;
   }
 
   /* subtle bottom hairline */
