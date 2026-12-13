@@ -1,7 +1,24 @@
 <section class="hero">
   <div class="container hero__inner">
     <p class="hero__kicker" appAnimateOnScroll animationClass="fade-up">{{ 'hero.kicker' | t }}</p>
-    <h1 class="hero__title" [attr.data-text]="'hero.title' | t" appAnimateOnScroll animationClass="fade-up">{{ 'hero.title' | t }}</h1>
+    <h1 class="hero__title" appAnimateOnScroll animationClass="fade-up" (mouseenter)="replay()">
+      <span class="visually-hidden">{{ 'hero.title' | t }}</span>
+      <span class="hero__name" aria-hidden="true">
+        @for (word of words; track $index) {
+        <span class="word">
+          @for (l of word; track l.index) {
+          <span class="letter" [class.locked]="resolved[l.index]" [style.--i]="l.index">
+            <span class="final">{{ l.char }}</span>
+            @if (!resolved[l.index]) {
+            <span class="glyph">{{ glyphs[l.index] }}</span>
+            <span class="rain"></span>
+            }
+          </span>
+          }
+        </span>
+        }
+      </span>
+    </h1>
 
     <!-- Center: CTA Buttons -->
     <div class="hero__actions" appAnimateOnScroll animationClass="fade-up">
