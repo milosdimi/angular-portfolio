@@ -44,6 +44,11 @@
     "title": "Skill Set",
     "p1": "I work with modern frontend and backend technologies and focus on clean structure, performance, security and user-friendly UI/UX.",
     "p2": "I see new tools not as a hurdle but as a chance — I keep learning and adapt quickly.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tools & Workflow"
+    },
     "cta": {
       "title": "You need another",
       "skill": "skill",

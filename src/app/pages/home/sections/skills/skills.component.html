@@ -21,61 +21,51 @@
       </div>
     </div>
 
-    <!-- RIGHT: Icon grid -->
+    <!-- RIGHT: Tech stack (grouped tiles) -->
     <div class="skills__grid" appAnimateOnScroll animationClass="is-visible">
+      @for (group of groups; track group.labelKey; let gi = $index; let lastGroup = $last) {
+      <div class="tech-group">
+        <p class="tech-group__label mono">{{ group.labelKey | t }}</p>
 
-      <div class="skills__row">
-        @for (skill of row1; track skill.name) {
-        <div class="skill">
-          <img [class.is-white]="skill.white" src="assets/icons/{{ skill.icon }}" alt="" aria-hidden="true" />
-          <span class="skill__label">{{ skill.name }}</span>
-        </div>
-        }
-      </div>
+        <div class="tech-grid">
+          @for (item of group.items; track item.name) {
+          <div class="tech-tile" [style.--c]="item.color" [style.--i]="gi * 7 + $index"
+            [style.--d]="item.delay + 's'">
+            <span class="tile-icon" [style.--icon]="'url(assets/icons/tech/' + item.icon + ')'"
+              aria-hidden="true"></span>
+            <span class="tile-label">{{ item.name }}</span>
+          </div>
+          }
 
-      <div class="skills__row">
-        @for (skill of row2; track skill.name) {
-        <div class="skill">
-          <img [class.is-white]="skill.white" src="assets/icons/{{ skill.icon }}" alt="" aria-hidden="true" />
-          <span class="skill__label">{{ skill.name }}</span>
-        </div>
-        }
-      </div>
+          @if (lastGroup) {
+          <!-- Growth mindset (special hover) -->
+          <div class="tech-tile tech-tile--growth" [style.--i]="gi * 7 + group.items.length" style="--c: #3dcfb6"
+            (mouseenter)="showGrowthHint = true" (mouseleave)="showGrowthHint = false">
+            <span class="tile-icon" style="--icon: url(assets/icons/gm.svg)" aria-hidden="true"></span>
+            <span class="tile-label">
+              {{ 'skills.growth.labelLine1' | t }}<br />
+              {{ 'skills.growth.labelLine2' | t }}
+            </span>
 
-      <div class="skills__row">
-        @for (skill of row3; track skill.name) {
-        <div class="skill">
-          <img [class.is-white]="skill.white" src="assets/icons/{{ skill.icon }}" alt="" aria-hidden="true" />
-          <span class="skill__label">{{ skill.name }}</span>
-        </div>
-        }
+            <div class="growth-hint" [class.is-visible]="showGrowthHint">
+              <p class="growth-hint__text">{{ 'skills.growth.hint' | t }}</p>
 
-        <!-- Growth mindset (special hover) -->
-        <div class="skill skill--growth" (mouseenter)="showGrowthHint = true" (mouseleave)="showGrowthHint = false">
-          <img src="assets/icons/gm.svg" alt="" aria-hidden="true" />
-          <span class="skill__label">
-            {{ 'skills.growth.labelLine1' | t }}<br />
-            {{ 'skills.growth.labelLine2' | t }}
-          </span>
-
-          <div class="growth-hint" [class.is-visible]="showGrowthHint">
-            <p class="growth-hint__text">{{ 'skills.growth.hint' | t }}</p>
-
-            <div class="growth-hint__icons">
-              <div class="growth-icon">
-                <img src="assets/icons/React.svg" alt="" aria-hidden="true" />
-                <span>React</span>
-              </div>
-              <div class="growth-icon">
-                <img src="assets/icons/Capa_1.svg" alt="" aria-hidden="true" />
-                <span>Vue</span>
+              <div class="growth-hint__icons">
+                <div class="growth-icon">
+                  <img src="assets/icons/React.svg" alt="" aria-hidden="true" />
+                  <span>React</span>
+                </div>
+                <div class="growth-icon">
+                  <img src="assets/icons/Capa_1.svg" alt="" aria-hidden="true" />
+                  <span>Vue</span>
+                </div>
               </div>
             </div>
-
           </div>
+          }
         </div>
       </div>
-
+      }
     </div>
 
   </div>
