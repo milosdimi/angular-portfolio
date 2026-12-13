@@ -1,4 +1,4 @@
-<h1 align="center">Milos Dimitrijevic — Portfolio</h1>
+<h1 align="center">Milos Dimitrijevic — Fullstack Developer Portfolio</h1>
 
 <p align="center">
   <a href="https://dimit.cc" target="_blank"><img src="https://img.shields.io/badge/Live-dimit.cc-3dcfb6?style=for-the-badge&logo=vercel&logoColor=white" alt="Live"/></a>
@@ -8,7 +8,9 @@
 </p>
 
 <p align="center">
-  Personal developer portfolio built with Angular 17 — featuring smooth animations, bilingual content (DE/EN), and a responsive layout across all devices.
+  Personal fullstack developer portfolio built with Angular 17 — showcasing frontend projects (Angular, JavaScript)
+  and backend projects (Python, Django REST Framework, PostgreSQL, Docker), with bilingual content (DE/EN)
+  and a responsive layout across all devices.
 </p>
 
 ---
@@ -17,9 +19,11 @@
 
 - **Bilingual** — full German / English translation (i18n) with language toggle
 - **Responsive** — mobile-first design, tested from 360px to ultrawide
-- **Animations** — scroll-triggered fade/slide animations via Intersection Observer
-- **Contact Form** — validation onBlur, privacy checkbox, success/error feedback
-- **Dark Theme** — consistent design system with CSS custom properties
+- **Animations** — matrix-style name animation, scroll-triggered reveals via Intersection Observer
+- **Tech stack grid** — brand-colored hover effect and random idle glow
+- **Frontend & backend projects** — two project lists with hover preview and detail modal
+- **Contact Form** — validation onBlur, privacy checkbox, success/error feedback (PHP mailer)
+- **Privacy-friendly** — self-hosted fonts, no external requests to Google
 - **Legal Pages** — Impressum & Datenschutz included
 
 ## Tech Stack
@@ -33,12 +37,21 @@
 
 ## Projects Showcased
 
+### Frontend
+
 | Project | Live | Repository |
 |---|---|---|
 | DABubble — Team Messenger | [dabubble.dimit.cc](https://dabubble.dimit.cc) | [GitHub](https://github.com/milosdimi/DABubbleNew) |
-| Join — Kanban Board | [join.dimit.cc](https://join.dimit.cc) | [GitHub](https://github.com/milosdimi/join-kanban) |
+| Join — Kanban Board with AI ticket inbox | [join.dimit.cc](https://join.dimit.cc) | [GitHub](https://github.com/milosdimi/join-kanban) |
 | El Pollo Loco — Jump & Run | [pollo.dimit.cc](https://pollo.dimit.cc) | [GitHub](https://github.com/milosdimi/el_pollo_final) |
-| Pokedex | [dex.dimit.cc](https://dex.dimit.cc) | [GitHub](https://github.com/milosdimi/pokedex) |
+
+### Backend
+
+| Project | Live | Repository |
+|---|---|---|
+| Videoflix — Video streaming API (Django, PostgreSQL, Redis, Docker) | [videoflix.dimit.cc](https://videoflix.dimit.cc) | [GitHub](https://github.com/milosdimi/videoflex) |
+| Coderr — Freelancer platform API (Django REST Framework) | [coderr.dimit.cc](https://coderr.dimit.cc) | [GitHub](https://github.com/milosdimi/coderr-backend) |
+| Quizly — YouTube-to-quiz API (Whisper AI, Gemini) | [quizly.dimit.cc](https://quizly.dimit.cc) | [GitHub](https://github.com/milosdimi/quizly-backend) |
 
 ## Getting Started
 

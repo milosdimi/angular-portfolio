@@ -66,6 +66,10 @@
     "title": "Featured Projects",
     "description": "Entdecke eine Auswahl meiner Arbeiten – interagiere mit Projekten, um meine Skills in Aktion zu sehen.",
     "more": "Mehr Projekte ansehen?",
+    "groups": {
+      "frontend": "Frontend-Projekte",
+      "backend": "Backend-Projekte"
+    },
     "modal": {
       "question": "Worum geht es in diesem Projekt?",
       "live": "Live Test",
@@ -73,9 +77,11 @@
     },
     "items": {
       "dabubble": "Team-Messenger nach dem Vorbild von Slack – Channels, Direktnachrichten und Threads in Echtzeit, mit Emoji-Reaktionen, Suche und Datei-Anhängen auf eigenem Server. Zum Testen einfach den Gäste-Login nutzen.",
-      "join": "Task-Manager inspiriert vom Kanban-System. Erstelle und organisiere Aufgaben per Drag & Drop, weise Nutzer und Kategorien zu.",
-      "pollo": "Jump‑and‑Run‑Game mit objektorientiertem Ansatz. Hilf Pepe, Münzen und Tabasco zu finden.",
-      "pollapp": "Angular-App zum Erstellen, Teilen und Auswerten von Umfragen in Echtzeit – mit Supabase als Backend für Authentifizierung und Datenhaltung."
+      "join": "Kanban-Tool für Projektmanagement mit KI-Ticketeingang: Anfragen per E-Mail werden über n8n und Claude AI automatisch zu Tickets. Aufgaben per Drag & Drop organisieren – mit Gäste-Login zum Ausprobieren.",
+      "pollo": "Jump-&-Run-Spiel im Browser – objektorientiertes JavaScript mit Canvas, Kollisionen und Endgegner. Hilf Pepe, Münzen und Tabasco zu finden.",
+      "videoflix": "Streaming-Plattform im Stil von Netflix – mein REST-Backend mit Django: Registrierung mit Aktivierungs-E-Mail, JWT-Login in HttpOnly-Cookies und automatische Video-Konvertierung zu HLS (480p–1080p) mit FFmpeg im Hintergrund-Worker. Läuft komplett in Docker mit PostgreSQL und Redis.",
+      "coderr": "Freelancer-Plattform für Entwickler – REST-API mit dem Django REST Framework: Angebote mit drei Paketen, Bestellungen und Bewertungen, Token-Authentifizierung, Filter und Berechtigungen pro Benutzerrolle. Zum Testen gibt es Gäste-Logins.",
+      "quizly": "Macht aus YouTube-Videos ein Quiz: Das Backend lädt das Audio, transkribiert es lokal mit Whisper AI und lässt Gemini 10 Fragen erstellen. JWT-Login in HttpOnly-Cookies, gehostet auf meinem eigenen Ubuntu-Server (Nginx + Gunicorn)."
     }
   },
   "references": {
