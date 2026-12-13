@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 120" width="1424" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 120" width="356" height="120">
   <defs><filter id="glowi" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="#34D399" stroke-linecap="round" stroke-linejoin="round">
     <path d="M26 18 H56 A42 42 0 0 1 56 102 H26 Z" stroke-width="12"/>
     <path d="M44 46 L57 60 L44 74" stroke-width="9"/>

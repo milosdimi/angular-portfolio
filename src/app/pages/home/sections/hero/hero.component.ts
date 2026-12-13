@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -15,7 +15,7 @@ const randomGlyph = (): string => GLYPHS[Math.floor(Math.random() * GLYPHS.lengt
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })
-export class HeroComponent implements AfterViewInit, OnDestroy {
+export class HeroComponent implements OnInit, OnDestroy {
   /** Name split into words -> letters (words never break in the middle). */
   readonly words: Letter[][] = this.splitName('Milos Dimitrijevic');
 
@@ -27,7 +27,8 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private scrambling = false;
   private reducedMotion = false;
 
-  ngAfterViewInit(): void {
+  /** Runs BEFORE the first change detection -> no NG0100 error. */
+  ngOnInit(): void {
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.scramble(400);
   }
