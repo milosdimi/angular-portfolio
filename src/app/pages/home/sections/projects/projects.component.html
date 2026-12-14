@@ -63,7 +63,10 @@
   @if (selectedProject) {
   <div class="modal" (click)="closeProject()">
     <div class="modal__card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
-      <button class="modal__close" type="button" (click)="closeProject()" aria-label="Close">×</button>
+      <!-- sticky bar: keeps the close button visible while the card scrolls -->
+      <div class="modal__bar">
+        <button class="modal__close" type="button" (click)="closeProject()" aria-label="Close">×</button>
+      </div>
 
       <div class="modal__grid">
         <div class="modal__left">

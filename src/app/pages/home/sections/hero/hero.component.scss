@@ -734,6 +734,21 @@
   }
 }
 
+/* Low screens (landscape phones, small phones): no room for two rows
+   -> show only one marquee row at the very bottom, away from name & buttons */
+@media (max-width: 900px) and (max-height: 600px) {
+  .marquee {
+    top: auto;
+    bottom: 16px;
+    height: 70px;
+    transform: translateX(-50%) rotate(-2deg) !important;
+  }
+
+  .marquee__row:first-child {
+    display: none;
+  }
+}
+
 @media (max-width: 360px) {
   .hero__actions {
     flex-direction: column;
