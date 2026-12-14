@@ -6,6 +6,43 @@ AddCharset UTF-8 .txt .xml
 # Unknown URLs: prerendered "page not found" with a real 404 status (not 200 + home page)
 ErrorDocument 404 /404.html
 
+<IfModule mod_headers.c>
+  # ---------- Security headers ----------
+  # Browser uses HTTPS only for the next year (no includeSubDomains: not every subdomain has its own certificate yet)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Do not guess file types (e.g. treat an upload as script)
+  Header always set X-Content-Type-Options "nosniff"
+  # Nobody may embed this site in a frame (clickjacking); CSP frame-ancestors does the same for modern browsers
+  Header always set X-Frame-Options "DENY"
+  # Other sites only see "dimit.cc" as referrer, not the full URL
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Browser features this site never needs
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Separate this site from popups/opened windows of other origins
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Content Security Policy: only own files may be loaded/executed.
+  # style 'unsafe-inline' is needed for Angular component styles and [style] bindings (no inline scripts allowed).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+  # ---------- Browser cache ----------
+  # HTML: always ask the server if there is a new version (new deploys show up immediately)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # JS/CSS with hash in the name (main-R6GLL5GE.js): content never changes -> cache 1 year
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images, icons, fonts: 30 days
+  <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # robots.txt, llms.txt, sitemap.xml, manifest: 1 day
+  <FilesMatch "\.(txt|xml|webmanifest)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
