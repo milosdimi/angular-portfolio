@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
+import { SeoService } from './shared/seo/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -12,4 +13,9 @@ import { FooterComponent } from './shared/footer/footer.component';
 })
 export class AppComponent {
   title = 'portfolio';
+
+  constructor() {
+    // title, description, canonical & Open Graph per page
+    inject(SeoService).init();
+  }
 }

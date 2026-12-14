@@ -16,6 +16,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Milos Dimitrijevic">
   <meta property="og:title" content="Milos Dimitrijevic | Fullstack Developer">
   <meta property="og:description" content="Fullstack Developer aus Kufstein – Angular & TypeScript im Frontend, Python, Django REST Framework & Docker im Backend.">
@@ -23,12 +24,14 @@
   <meta property="og:image" content="https://dimit.cc/assets/logo/kit/social-media/dimit-linkpreview-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DIMIT – Milos Dimitrijevic, Fullstack Developer">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Milos Dimitrijevic | Fullstack Developer">
   <meta name="twitter:description" content="Fullstack Developer aus Kufstein – Angular & TypeScript im Frontend, Python, Django REST Framework & Docker im Backend.">
   <meta name="twitter:image" content="https://dimit.cc/assets/logo/kit/social-media/dimit-linkpreview-og.png">
+  <meta name="twitter:image:alt" content="DIMIT – Milos Dimitrijevic, Fullstack Developer">
 
   <!-- Font (self-hosted, see src/fonts.scss) -->
   <link rel="preload" href="/assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,6 +46,62 @@
   <meta name="theme-color" content="#0f172a">
 
   <link rel="manifest" href="/assets/logo/kit/favicon/site.webmanifest">
+
+  <!-- Structured data (schema.org): tells Google & AI search who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dimit.cc/#person",
+        "name": "Milos Dimitrijevic",
+        "url": "https://dimit.cc/",
+        "image": "https://dimit.cc/assets/img/profil1.png",
+        "jobTitle": "Fullstack Developer",
+        "description": "Fullstack Developer aus Kufstein (Tirol): Angular & TypeScript im Frontend, Python, Django REST Framework, PostgreSQL & Docker im Backend.",
+        "email": "mailto:dm@dimit.cc",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kufstein",
+          "addressRegion": "Tirol",
+          "addressCountry": "AT"
+        },
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Developer Akademie"
+        },
+        "knowsAbout": [
+          "Angular", "TypeScript", "JavaScript", "HTML", "CSS",
+          "Python", "Django", "Django REST Framework", "REST API",
+          "PostgreSQL", "Redis", "Docker", "Linux", "n8n", "Scrum"
+        ],
+        "sameAs": [
+          "https://github.com/milosdimi",
+          "https://www.linkedin.com/in/milos-dimitrijevic-35a552195/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dimit.cc/#website",
+        "url": "https://dimit.cc/",
+        "name": "Milos Dimitrijevic | Fullstack Developer",
+        "alternateName": "dimit.cc",
+        "inLanguage": ["de-AT", "en"],
+        "publisher": { "@id": "https://dimit.cc/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://dimit.cc/#profilepage",
+        "url": "https://dimit.cc/",
+        "name": "Milos Dimitrijevic | Fullstack Developer",
+        "inLanguage": "de-AT",
+        "isPartOf": { "@id": "https://dimit.cc/#website" },
+        "mainEntity": { "@id": "https://dimit.cc/#person" }
+      }
+    ]
+  }
+  </script>
 </head>
 
 
