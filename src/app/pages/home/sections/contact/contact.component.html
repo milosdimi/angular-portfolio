@@ -57,14 +57,15 @@
       <!-- Privacy -->
       <div class="privacy">
         <label class="privacy__check">
-          <input type="checkbox" formControlName="privacy">
+          <input id="privacy" type="checkbox" formControlName="privacy">
           <span class="checkmark"></span>
         </label>
-        <span class="privacy__text">
+        <!-- label: tapping the text also toggles the checkbox (link still navigates) -->
+        <label class="privacy__text" for="privacy">
           {{ 'contact.privacy.prefix' | t }}
           <a routerLink="/datenschutz">{{ 'contact.privacy.link' | t }}</a>
           {{ 'contact.privacy.suffix' | t }}
-        </span>
+        </label>
       </div>
       <span class="field__error" [class.is-visible]="isInvalid('privacy')">
         {{ 'contact.errors.privacy' | t }}

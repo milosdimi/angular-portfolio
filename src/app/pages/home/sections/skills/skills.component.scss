@@ -287,7 +287,8 @@ $glow-cycle: 9s; // must match GLOW_CYCLE in skills.component.ts
   top: -10px;
   left: 50%;
   z-index: 5;
-  transform: translate(-50%, -100%);
+  /* --hint-shift is set in TS so the hint stays inside the screen */
+  transform: translate(calc(-50% + var(--hint-shift, 0px)), -100%);
 
   min-width: 180px;
   padding: 14px 0;
@@ -307,7 +308,7 @@ $glow-cycle: 9s; // must match GLOW_CYCLE in skills.component.ts
 
 .growth-hint.is-visible {
   opacity: 1;
-  transform: translate(-50%, -110%);
+  transform: translate(calc(-50% + var(--hint-shift, 0px)), -110%);
 }
 
 .growth-hint__text {
@@ -346,11 +347,15 @@ $glow-cycle: 9s; // must match GLOW_CYCLE in skills.component.ts
   .tech-tile,
   .tile-icon,
   .tile-label,
-  .skills__btn,
-  .growth-hint {
+  .skills__btn {
     transition: none;
     transform: none;
     animation: none;
+  }
+
+  /* keep the position transform, only remove the motion */
+  .growth-hint {
+    transition: none;
   }
 }
 

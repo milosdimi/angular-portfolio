@@ -27,10 +27,8 @@
             </h3>
 
             <div class="technologies mono">
-              @for (tech of project.technologies; track tech; let last = $last) {
-              <span>
-                {{ tech }}{{ !last ? ' | ' : '' }}
-              </span>
+              @for (tech of project.technologies; track tech) {
+              <span>{{ tech }}</span>
               }
             </div>
           </div>
@@ -63,7 +61,10 @@
   @if (selectedProject) {
   <div class="modal" (click)="closeProject()">
     <div class="modal__card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
-      <button class="modal__close" type="button" (click)="closeProject()" aria-label="Close">×</button>
+      <!-- sticky bar: keeps the close button visible while the card scrolls -->
+      <div class="modal__bar">
+        <button class="modal__close" type="button" (click)="closeProject()" aria-label="Close">×</button>
+      </div>
 
       <div class="modal__grid">
         <div class="modal__left">

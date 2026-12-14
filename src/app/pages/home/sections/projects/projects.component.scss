@@ -170,14 +170,45 @@ $t-fast: 120ms;
   transform: translateX(2px);
 }
 
+/* Tech list: each term stays in one piece, the "|" separator sits
+   after a term -> a wrapped line never starts with "|" */
 .technologies {
   color: $text;
   opacity: 0.85;
   font-size: 1rem;
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 0.5em;
+  row-gap: 2px;
+
+  span {
+    white-space: nowrap;
+  }
+
+  span:not(:last-child)::after {
+    content: "|";
+    margin-left: 0.5em;
+    opacity: 0.6;
+  }
 
   @media (max-width: 700px) {
-    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
+/* Medium widths: the list column is narrow -> title on top, techs below,
+   always left aligned (instead of sometimes right, sometimes left) */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .project-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .technologies {
+    justify-content: flex-start;
+    font-size: 0.95rem;
   }
 }
 
@@ -332,6 +363,7 @@ $t-fast: 120ms;
   .technologies {
     font-size: 1rem;
     opacity: 0.75;
+    justify-content: flex-start;
   }
 
   .preview {
@@ -383,16 +415,28 @@ $t-fast: 120ms;
   opacity: 0;
 }
 
+/* Sticky bar with zero height: sticks at the card's top padding,
+   so the absolutely positioned close button never scrolls away */
+.modal__bar {
+  position: sticky;
+  top: 0; /* sticky offset already starts inside the card's padding */
+  height: 0;
+  z-index: 3;
+}
+
 .modal__close {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: -30px; /* 18px from the card edge */
+  right: -16px; /* 18px from the card edge */
   width: 44px;
   height: 44px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: transparent;
+  background: rgba(20, 30, 28, 0.85);
+  backdrop-filter: blur(6px);
   color: $text;
+  font-size: 1.4rem;
+  line-height: 1;
   cursor: pointer;
 }
 
@@ -568,11 +612,11 @@ $t-fast: 120ms;
   }
 
   .modal__close {
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    top: -54px; /* 10px from the card edge */
+    right: -8px; /* 10px from the card edge */
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
   }
 
   .modal__grid {
@@ -649,6 +693,46 @@ $t-fast: 120ms;
 @media (max-width: 900px) and (max-height: 700px) {
   .modal__card {
     max-height: calc(95vh - 16px);
+  }
+}
+
+/* Landscape phones: text and image side by side, so the image
+   does not fill the whole first screen */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .modal__card {
+    padding-top: 56px;
+  }
+
+  .modal__close {
+    top: -46px;
+  }
+
+  .modal__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .modal__right {
+    order: 0;
+    position: sticky;
+    top: 0;
+  }
+
+  .modal__media {
+    margin-bottom: 8px;
+  }
+
+  .modal__number {
+    font-size: 2.2rem;
+  }
+
+  .modal__title {
+    font-size: 1.7rem;
+  }
+
+  .modal__actions {
+    justify-content: flex-start;
   }
 }
 

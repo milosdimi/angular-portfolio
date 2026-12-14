@@ -116,6 +116,7 @@
 }
 
 .lang__btn {
+  position: relative;
   min-width: 42px;
   height: 24px;
   padding: 0 12px;
@@ -133,6 +134,12 @@
     background 120ms ease,
     color 120ms ease,
     transform 120ms ease;
+}
+
+.lang__btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0; /* 24px + 2x10px = 44px */
 }
 
 .lang__btn.isActive {
@@ -336,9 +343,9 @@
     border-radius: 10px;
   }
 
-  /* smaller logo */
+  /* smaller logo (was 64px -> header was 92px high on phones) */
   .logo img {
-    height: 64px;
+    height: 48px;
   }
 
   .burger span {
@@ -347,7 +354,7 @@
   }
 
   .menu__panel {
-    top: 55px;
+    top: 64px; /* just below the burger, no overlap */
     right: 55px;
     width: min(170px, calc(100% - 32px));
     padding: 24px 20px;
@@ -360,9 +367,24 @@
   }
 
   .menu__lang .lang__btn {
-    min-width: 42px;
-    height: 28px;
+    min-width: 52px;
+    height: 32px;
     font-size: 16px;
+  }
+
+  .menu__lang .lang__btn::after {
+    inset: -6px 0; /* 32px + 2x6px = 44px */
+  }
+}
+
+/* very low screens (landscape phones): keep the fixed header slim */
+@media (max-width: 900px) and (max-height: 500px) {
+  .header {
+    padding: 8px 0;
+  }
+
+  .logo img {
+    height: 40px;
   }
 }
 

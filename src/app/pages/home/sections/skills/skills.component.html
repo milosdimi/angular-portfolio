@@ -40,14 +40,15 @@
           @if (lastGroup) {
           <!-- Growth mindset (special hover) -->
           <div class="tech-tile tech-tile--growth" [style.--i]="gi * 7 + group.items.length" style="--c: #3dcfb6"
-            (mouseenter)="showGrowthHint = true" (mouseleave)="showGrowthHint = false">
+            (mouseenter)="openGrowthHint()" (mouseleave)="showGrowthHint = false">
             <span class="tile-icon" style="--icon: url(assets/icons/gm.svg)" aria-hidden="true"></span>
             <span class="tile-label">
               {{ 'skills.growth.labelLine1' | t }}<br />
               {{ 'skills.growth.labelLine2' | t }}
             </span>
 
-            <div class="growth-hint" [class.is-visible]="showGrowthHint">
+            <div #growthHint class="growth-hint" [class.is-visible]="showGrowthHint"
+              [style.--hint-shift.px]="hintShift">
               <p class="growth-hint__text">{{ 'skills.growth.hint' | t }}</p>
 
               <div class="growth-hint__icons">

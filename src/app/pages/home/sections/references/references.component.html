@@ -11,7 +11,8 @@
         <div class="card__footer">
           <span class="card__line"></span>
           <span class="card__author mono">
-            {{ references[leftIndex].author }} - {{ references[leftIndex].role }}
+            <span class="card__name">{{ references[leftIndex].author }}</span>
+            <span class="card__role">{{ references[leftIndex].role }}</span>
           </span>
         </div>
       </article>
@@ -25,7 +26,8 @@
         <div class="card__footer">
           <span class="card__line"></span>
           <span class="card__author mono">
-            {{ references[activeIndex].author }} - {{ references[activeIndex].role }}
+            <span class="card__name">{{ references[activeIndex].author }}</span>
+            <span class="card__role">{{ references[activeIndex].role }}</span>
           </span>
         </div>
       </article>
@@ -37,7 +39,8 @@
         <div class="card__footer">
           <span class="card__line"></span>
           <span class="card__author mono">
-            {{ references[rightIndex].author }} - {{ references[rightIndex].role }}
+            <span class="card__name">{{ references[rightIndex].author }}</span>
+            <span class="card__role">{{ references[rightIndex].role }}</span>
           </span>
         </div>
       </article>
