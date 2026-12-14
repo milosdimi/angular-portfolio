@@ -170,14 +170,45 @@ $t-fast: 120ms;
   transform: translateX(2px);
 }
 
+/* Tech list: each term stays in one piece, the "|" separator sits
+   after a term -> a wrapped line never starts with "|" */
 .technologies {
   color: $text;
   opacity: 0.85;
   font-size: 1rem;
-  text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 0.5em;
+  row-gap: 2px;
+
+  span {
+    white-space: nowrap;
+  }
+
+  span:not(:last-child)::after {
+    content: "|";
+    margin-left: 0.5em;
+    opacity: 0.6;
+  }
 
   @media (max-width: 700px) {
-    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
+/* Medium widths: the list column is narrow -> title on top, techs below,
+   always left aligned (instead of sometimes right, sometimes left) */
+@media (min-width: 701px) and (max-width: 1200px) {
+  .project-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .technologies {
+    justify-content: flex-start;
+    font-size: 0.95rem;
   }
 }
 
@@ -332,6 +363,7 @@ $t-fast: 120ms;
   .technologies {
     font-size: 1rem;
     opacity: 0.75;
+    justify-content: flex-start;
   }
 
   .preview {

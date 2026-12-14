@@ -86,49 +86,29 @@
 
       <div class="marquee__row">
         <div class="marquee__row-track">
+          @for (run of marqueeRuns; track run) {
           <div class="marquee__run">
-            <span>{{ 'hero.marquee.remote' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.role' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.based' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.open' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.clean' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.freelance' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.webdev' | t }}</span><span class="dot">&bull;</span>
+            @for (rep of marqueeRepeat; track rep) {
+            @for (item of marqueeItems; track item) {
+            <span>{{ 'hero.marquee.' + item | t }}</span><span class="dot">&bull;</span>
+            }
+            }
           </div>
-
-          <div class="marquee__run" aria-hidden="true">
-            <span>{{ 'hero.marquee.remote' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.role' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.based' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.open' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.clean' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.freelance' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.webdev' | t }}</span><span class="dot">&bull;</span>
-          </div>
+          }
         </div>
       </div>
 
       <div class="marquee__row marquee__row--reverse">
         <div class="marquee__row-track">
+          @for (run of marqueeRuns; track run) {
           <div class="marquee__run">
-            <span>{{ 'hero.marquee.remote' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.role' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.based' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.open' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.clean' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.freelance' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.webdev' | t }}</span><span class="dot">&bull;</span>
+            @for (rep of marqueeRepeat; track rep) {
+            @for (item of marqueeItems; track item) {
+            <span>{{ 'hero.marquee.' + item | t }}</span><span class="dot">&bull;</span>
+            }
+            }
           </div>
-
-          <div class="marquee__run" aria-hidden="true">
-            <span>{{ 'hero.marquee.remote' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.role' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.based' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.open' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.clean' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.freelance' | t }}</span><span class="dot">&bull;</span>
-            <span>{{ 'hero.marquee.webdev' | t }}</span><span class="dot">&bull;</span>
-          </div>
+          }
         </div>
       </div>
 

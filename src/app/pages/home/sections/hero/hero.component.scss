@@ -549,12 +549,12 @@
   display: flex;
   width: fit-content;
   will-change: transform;
-  animation: marqueeLeft 10s linear infinite;
+  animation: marqueeLeft 18s linear infinite; /* run is ~3500px -> same speed as before */
   pointer-events: none;
 }
 
 .marquee__row--reverse .marquee__row-track {
-  animation: marqueeRight 10s linear infinite;
+  animation: marqueeRight 18s linear infinite;
 }
 
 .marquee__run {
@@ -568,9 +568,9 @@
   font-size: 20px;
   letter-spacing: 0.04em;
 
+  /* no stretching/centering: the text itself is wider than the screen,
+     so the loop runs without empty gaps */
   flex: 0 0 auto;
-  min-width: 100vw;
-  justify-content: center;
 }
 
 .dot {
@@ -700,12 +700,6 @@
   .marquee__row {
     font-size: 16px;
     gap: 18px;
-  }
-
-  .marquee__run {
-    min-width: 100%;
-    justify-content: flex-start;
-    padding-left: 24px;
   }
 
   .marquee__row {

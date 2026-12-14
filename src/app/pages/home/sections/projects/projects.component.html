@@ -27,10 +27,8 @@
             </h3>
 
             <div class="technologies mono">
-              @for (tech of project.technologies; track tech; let last = $last) {
-              <span>
-                {{ tech }}{{ !last ? ' | ' : '' }}
-              </span>
+              @for (tech of project.technologies; track tech) {
+              <span>{{ tech }}</span>
               }
             </div>
           </div>

@@ -16,6 +16,12 @@ const randomGlyph = (): string => GLYPHS[Math.floor(Math.random() * GLYPHS.lengt
   styleUrl: './hero.component.scss',
 })
 export class HeroComponent implements OnInit, OnDestroy {
+  /** i18n keys (hero.marquee.*) shown in the two marquee rows */
+  readonly marqueeItems = ['remote', 'role', 'based', 'open', 'clean', 'freelance', 'webdev'];
+  /** each run repeats the items, so it is wider than any screen (no gaps up to ~3000px) */
+  readonly marqueeRepeat = [0, 1];
+  /** two identical runs per row -> seamless loop with translateX(-50%) */
+  readonly marqueeRuns = [0, 1];
   /** Name split into words -> letters (words never break in the middle). */
   readonly words: Letter[][] = this.splitName('Milos Dimitrijevic');
 
