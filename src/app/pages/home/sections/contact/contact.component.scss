@@ -176,10 +176,28 @@
   cursor: pointer;
 }
 
+/* invisible 44x44 touch area around the 20px box */
+.privacy__check::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+}
+
 .privacy__check input {
+  position: absolute;
   opacity: 0;
   width: 0;
   height: 0;
+}
+
+/* keyboard users see where the focus is */
+.privacy__check input:focus-visible ~ .checkmark {
+  outline: 2px solid rgba(61, 207, 182, 0.8);
+  outline-offset: 3px;
+}
+
+.privacy__text {
+  cursor: pointer;
 }
 
 .checkmark {

@@ -45,6 +45,15 @@
   position: relative;
   z-index: 5;
   text-align: center;
+  /* the container spans the full width and would cover the side rails
+     (e-mail link, scroll hint) -> let clicks pass through ... */
+  pointer-events: none;
+}
+
+/* ... but keep the real content interactive (name hover replay + buttons) */
+.hero__name,
+.hero__actions .btn {
+  pointer-events: auto;
 }
 
 /* Kicker */
@@ -320,6 +329,9 @@
 .email {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+  /* wider touch area without moving the text */
+  padding: 6px 12px;
+  margin: -6px -12px;
   font-size: 16px;
   color: var(--muted);
   letter-spacing: 0.08em;

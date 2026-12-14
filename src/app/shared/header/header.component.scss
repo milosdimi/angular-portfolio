@@ -116,6 +116,7 @@
 }
 
 .lang__btn {
+  position: relative;
   min-width: 42px;
   height: 24px;
   padding: 0 12px;
@@ -133,6 +134,12 @@
     background 120ms ease,
     color 120ms ease,
     transform 120ms ease;
+}
+
+.lang__btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0; /* 24px + 2x10px = 44px */
 }
 
 .lang__btn.isActive {
@@ -360,9 +367,13 @@
   }
 
   .menu__lang .lang__btn {
-    min-width: 42px;
-    height: 28px;
+    min-width: 52px;
+    height: 32px;
     font-size: 16px;
+  }
+
+  .menu__lang .lang__btn::after {
+    inset: -6px 0; /* 32px + 2x6px = 44px */
   }
 }
 
