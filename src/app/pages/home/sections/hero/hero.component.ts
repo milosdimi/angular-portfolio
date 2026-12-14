@@ -1,4 +1,5 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -32,9 +33,13 @@ export class HeroComponent implements OnInit, OnDestroy {
   private scrambleTimer?: ReturnType<typeof setInterval>;
   private scrambling = false;
   private reducedMotion = false;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** Runs BEFORE the first change detection -> no NG0100 error. */
   ngOnInit(): void {
+    // prerendering: no window and no timers -> the HTML simply contains the finished name
+    if (!this.isBrowser) return;
+
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.scramble(400);
   }

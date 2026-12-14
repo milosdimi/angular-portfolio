@@ -36,7 +36,7 @@ jobs:
         run: npm ci
 
       - name: Build (production)
-        run: npx ng build --configuration production
+        run: npm run build:prod # build + prerender + flatten sub pages (impressum.html, datenschutz.html)
 
       - name: Upload to Namecheap (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
