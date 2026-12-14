@@ -1,4 +1,6 @@
 # Text files (robots.txt, llms.txt, sitemap.xml) contain umlauts -> always send them as UTF-8
+# (AddDefaultCharset for LiteSpeed, the server used by the hosting; AddCharset for Apache)
+AddDefaultCharset UTF-8
 AddCharset UTF-8 .txt .xml
 
 <IfModule mod_rewrite.c>
@@ -11,6 +13,11 @@ AddCharset UTF-8 .txt .xml
   # One main domain for SEO: www.dimit.cc -> dimit.cc (301 = permanent)
   RewriteCond %{HTTP_HOST} ^www\.dimit\.cc$ [NC]
   RewriteRule ^(.*)$ https://dimit.cc/$1 [R=301,L]
+
+  # Prerendered sub pages: /impressum -> impressum.html (internal, no redirect)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ /$1.html [L]
 
   # Angular routing (SPA): unknown paths -> index.html,
   # real files and folders (e.g. /api/sendMail.php, /assets/...) are served directly

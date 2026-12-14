@@ -1,4 +1,5 @@
-import { Directive, ElementRef, Renderer2, AfterViewInit, OnDestroy, Input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Directive, ElementRef, Renderer2, AfterViewInit, OnDestroy, Input, PLATFORM_ID, inject } from '@angular/core';
 
 @Directive({
   selector: '[appAnimateOnScroll]',
@@ -9,10 +10,14 @@ export class AnimateOnScrollDirective implements AfterViewInit, OnDestroy {
   @Input() animationClass = 'in-view';
 
   private observer: IntersectionObserver | undefined;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   ngAfterViewInit() {
+    // prerendering: no IntersectionObserver (the browser starts the animation later)
+    if (!this.isBrowser) return;
+
     const options = {
       root: null,
       rootMargin: '0px',
