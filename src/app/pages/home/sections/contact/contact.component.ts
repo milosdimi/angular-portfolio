@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -15,7 +15,10 @@ import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-
 })
 export class ContactComponent {
   isSubmitting = false;
-  submitState: 'idle' | 'success' | 'error' = 'idle';
+  submitState: 'idle' | 'success' | 'error' | 'tooMany' = 'idle';
+
+  /** Spam protection: time of the first interaction with the form (see sendMail.php) */
+  private startedAt: number | null = null;
   private readonly emailTldPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   form = this.fb.group({
@@ -23,9 +26,16 @@ export class ContactComponent {
     email: ['', [Validators.required, Validators.email, Validators.pattern(this.emailTldPattern)]],
     message: ['', [Validators.required, Validators.minLength(10)]],
     privacy: [false, [Validators.requiredTrue]],
+    /** honeypot: invisible for people, bots often fill it -> server silently drops the mail */
+    website: [''],
   });
 
   constructor(private fb: FormBuilder, private http: HttpClient) {}
+
+  /** first focus inside the form starts the "how long did it take" timer */
+  markStarted(): void {
+    this.startedAt ??= Date.now();
+  }
 
   isInvalid(field: 'name' | 'email' | 'message' | 'privacy'): boolean {
     const ctrl = this.form.get(field);
@@ -51,6 +61,9 @@ export class ContactComponent {
       name: this.form.value.name,
       email: this.form.value.email,
       message: this.form.value.message,
+      website: this.form.value.website ?? '',
+      // ms between first interaction and sending (bots are much faster than people)
+      elapsed: this.startedAt ? Date.now() - this.startedAt : 0,
     };
 
     this.http.post<{ ok: boolean }>('https://dimit.cc/api/sendMail.php', payload)
@@ -58,14 +71,16 @@ export class ContactComponent {
         next: (res) => {
           if (res?.ok) {
             this.submitState = 'success';
-            this.form.reset({ privacy: false });
+            this.form.reset({ privacy: false, website: '' });
+            this.startedAt = null;
           } else {
             this.submitState = 'error';
           }
           this.isSubmitting = false;
         },
-        error: () => {
-          this.submitState = 'error';
+        error: (err: HttpErrorResponse) => {
+          // 429 = too many messages from this IP within one hour
+          this.submitState = err.status === 429 ? 'tooMany' : 'error';
           this.isSubmitting = false;
         }
       });

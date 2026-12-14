@@ -67,6 +67,52 @@ if (!is_array($data)) {
   exit;
 }
 
+
+// ===============================
+// Spam protection (no captcha, no cookies)
+// ===============================
+
+/** Bot detected: answer "ok" so the bot does not learn anything - but send nothing. */
+function fakeSuccess(): void {
+  echo json_encode(['ok' => true]);
+  exit;
+}
+
+// 1) Honeypot: the "website" field is invisible in the form, people leave it empty
+if (trim((string)($data['website'] ?? '')) !== '') {
+  fakeSuccess();
+}
+
+// 2) Time check: ms between first click into the form and sending.
+//    People need several seconds, bots send instantly (or never run the JavaScript).
+$elapsed = (int)($data['elapsed'] ?? 0);
+if ($elapsed < 3000) {
+  fakeSuccess();
+}
+
+// 3) Rate limit: max. 5 messages per IP and hour.
+//    Only a hash of the IP is stored (no plain IP), in the server's temp folder (not public).
+$rateLimitMax = 5;
+$rateLimitWindow = 3600;
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$rateFile = rtrim(sys_get_temp_dir(), '/\\') . '/dimit_contact_' . hash('sha256', 'dimit.cc|' . $ip);
+
+$now = time();
+$timestamps = [];
+if (is_file($rateFile)) {
+  $stored = json_decode((string)file_get_contents($rateFile), true);
+  if (is_array($stored)) {
+    // keep only sends from the last hour
+    $timestamps = array_values(array_filter($stored, fn($t) => is_int($t) && $t > $now - $rateLimitWindow));
+  }
+}
+
+if (count($timestamps) >= $rateLimitMax) {
+  http_response_code(429);
+  echo json_encode(['ok' => false, 'error' => 'Too many requests']);
+  exit;
+}
+
 // Name goes into the Reply-To header -> remove line breaks (and other control chars),
 // otherwise an attacker could inject extra headers like "Bcc:" (header injection / spam relay)
 $name = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)($data['name'] ?? '')));
@@ -92,6 +138,11 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
   http_response_code(400);
   echo json_encode(['ok' => false, 'error' => 'Invalid email']);
   exit;
+}
+
+// 4) Link spam: real contact requests rarely contain more than 3 links
+if (preg_match_all('~https?://|www\.~i', $message) > 3) {
+  fakeSuccess();
 }
 
 
@@ -126,6 +177,10 @@ $headers[] = "Reply-To: {$safeName} <{$email}>";
 $sent = mail($recipient, $subject, $body, implode("\r\n", $headers));
 
 if ($sent) {
+  // count this send for the rate limit (see 3)
+  $timestamps[] = $now;
+  @file_put_contents($rateFile, json_encode($timestamps), LOCK_EX);
+
   echo json_encode(['ok' => true]);
 } else {
   http_response_code(500);
