@@ -225,5 +225,11 @@
     "links": "This website may contain links to external websites (e.g. GitHub, LinkedIn). When clicking a link, the privacy policies of the respective providers apply. I have no influence on their content or processing.",
     "retention": "Personal data is stored only as long as necessary for the respective purposes or as required by statutory retention obligations.",
     "changes": "I may update this privacy policy when needed (e.g. due to new features or legal changes). The current version on this page applies."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "Sorry, this page doesn't exist (anymore). Maybe there is a typo in the address or the link is outdated.",
+    "home": "Back to home",
+    "projects": "View projects"
   }
 }

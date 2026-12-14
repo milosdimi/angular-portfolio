@@ -3,6 +3,9 @@
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .txt .xml
 
+# Unknown URLs: prerendered "page not found" with a real 404 status (not 200 + home page)
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -14,15 +17,24 @@ AddCharset UTF-8 .txt .xml
   RewriteCond %{HTTP_HOST} ^www\.dimit\.cc$ [NC]
   RewriteRule ^(.*)$ https://dimit.cc/$1 [R=301,L]
 
+  # One URL per page (301):
+  #   /index.html     -> /
+  #   /impressum.html -> /impressum
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
+  RewriteCond %1 !^404$
+  RewriteRule ^ /%1 [R=301,L]
+
+  #   /impressum/ -> /impressum (trailing slash, only if it is not a real folder)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
   # Prerendered sub pages: /impressum -> impressum.html (internal, no redirect)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.+?)/?$ /$1.html [L]
+  RewriteRule ^(.+)$ /$1.html [L]
 
-  # Angular routing (SPA): unknown paths -> index.html,
-  # real files and folders (e.g. /api/sendMail.php, /assets/...) are served directly
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  # Everything else: real files (assets, /api/sendMail.php, ...) are served directly,
+  # anything that does not exist -> ErrorDocument 404 above
 </IfModule>
