@@ -1,0 +1,36 @@
+# Milos Dimitrijevic – Fullstack Developer
+
+> Milos Dimitrijevic is a fullstack developer from Kufstein (Tyrol, Austria). On the frontend he builds modern, user-friendly interfaces with Angular and TypeScript; on the backend he builds REST APIs with Python, Django and Django REST Framework, using PostgreSQL, Redis and Docker – from the data model to deployment on his own Linux server. He trained at the Developer Akademie and is open to job offers, freelance projects and remote work.
+
+Deutsch: Milos Dimitrijevic ist Fullstack-Entwickler aus Kufstein (Tirol, Österreich) – Angular & TypeScript im Frontend, Python, Django REST Framework & Docker im Backend. Offen für Jobs, Freelance-Projekte und Remote-Arbeit.
+
+## Contact
+
+- Website: https://dimit.cc/
+- Email: dm@dimit.cc
+- GitHub: https://github.com/milosdimi
+- LinkedIn: https://www.linkedin.com/in/milos-dimitrijevic-35a552195/
+- Location: Kufstein, Tyrol, Austria (remote possible)
+
+## Skills
+
+- Frontend: Angular, TypeScript, JavaScript, HTML, CSS
+- Backend: Python, Django, Django REST Framework, REST APIs, PostgreSQL, Redis
+- Tools & workflow: Docker, Linux (Ubuntu, Nginx, Gunicorn), Git, n8n, Scrum
+
+## Backend projects
+
+- [Videoflix](https://videoflix.dimit.cc/): Netflix-style streaming platform. Django REST backend with sign-up and activation email, JWT login in HttpOnly cookies and automatic video conversion to HLS (480p–1080p) with FFmpeg in a background worker. Runs fully in Docker with PostgreSQL and Redis. Code: https://github.com/milosdimi/videoflex
+- [Coderr](https://coderr.dimit.cc/): Freelancer platform for developers. REST API with Django REST Framework: offers with three packages, orders and reviews, token authentication, filters and role-based permissions. Code: https://github.com/milosdimi/coderr-backend
+- [Quizly](https://quizly.dimit.cc/): Turns YouTube videos into quizzes. The backend downloads the audio, transcribes it locally with Whisper AI and lets Gemini write 10 questions. JWT login in HttpOnly cookies, hosted on his own Ubuntu server (Nginx + Gunicorn). Code: https://github.com/milosdimi/quizly-backend
+
+## Frontend projects
+
+- [DABubble](https://dabubble.dimit.cc/): Slack-like team messenger with channels, direct messages and threads in real time, emoji reactions, search and file attachments. Angular, TypeScript, Firebase, Node.js, Docker. Code: https://github.com/milosdimi/DABubbleNew
+- [Join](https://join.dimit.cc/): Kanban project management tool with an AI ticket inbox – emails are turned into tickets automatically via n8n and Claude AI. JavaScript, Firebase. Code: https://github.com/milosdimi/join-kanban
+- [El Pollo Loco](https://pollo.dimit.cc/): Jump-and-run browser game in object-oriented JavaScript with canvas, collisions and an end boss. Code: https://github.com/milosdimi/el_pollo_final
+
+## Optional
+
+- [Legal notice (Impressum)](https://dimit.cc/impressum)
+- [Privacy policy (Datenschutz)](https://dimit.cc/datenschutz)
