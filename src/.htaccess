@@ -3,6 +3,9 @@
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .txt .xml
 
+# No folder listings (e.g. /api/ or /assets/ would otherwise show all files)
+Options -Indexes
+
 # Unknown URLs: prerendered "page not found" with a real 404 status (not 200 + home page)
 ErrorDocument 404 /404.html
 
@@ -22,6 +25,9 @@ ErrorDocument 404 /404.html
   Header always set Cross-Origin-Opener-Policy "same-origin"
   # Content Security Policy: only own files may be loaded/executed.
   # style 'unsafe-inline' is needed for Angular component styles and [style] bindings (no inline scripts allowed).
+  # Do not tell attackers which PHP version runs (sendMail.php)
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
   # ---------- Browser cache ----------
@@ -49,6 +55,10 @@ ErrorDocument 404 /404.html
 
   # SSL certificate validation (AutoSSL / Let's Encrypt) must never be redirected
   RewriteRule ^\.well-known/ - [L]
+
+  # Hidden files/folders (.ftp-deploy-sync-state.json, .git, .env, ...) are never public -> 403
+  # (.well-known is already let through by the rule above)
+  RewriteRule (^|/)\. - [F,L]
 
   # One main domain for SEO: www.dimit.cc -> dimit.cc (301 = permanent)
   RewriteCond %{HTTP_HOST} ^www\.dimit\.cc$ [NC]
