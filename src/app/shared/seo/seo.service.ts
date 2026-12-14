@@ -8,6 +8,8 @@ import { filter } from 'rxjs';
 export interface SeoData {
   title: string;
   description: string;
+  /** true = search engines should not list this page (e.g. 404) */
+  noindex?: boolean;
 }
 
 const SITE_URL = 'https://dimit.cc';
@@ -48,7 +50,14 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ name: 'twitter:title', content: seo.title });
     this.meta.updateTag({ name: 'twitter:description', content: seo.description });
-    this.setCanonical(url);
+    this.meta.updateTag({ name: 'robots', content: seo.noindex ? 'noindex,follow' : 'index,follow' });
+
+    if (seo.noindex) {
+      // a page that should not be indexed has no "official" URL
+      this.document.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      this.setCanonical(url);
+    }
   }
 
   private deepestChild(): ActivatedRoute {
