@@ -137,7 +137,8 @@
     "toTop": "Nach oben",
     "messages": {
       "success": "Danke! Deine Nachricht wurde gesendet.",
-      "error": "Sorry — etwas ist schiefgelaufen. Bitte versuche es später noch einmal."
+      "error": "Sorry — etwas ist schiefgelaufen. Bitte versuche es später noch einmal.",
+      "tooMany": "Du hast in kurzer Zeit schon mehrere Nachrichten gesendet. Bitte versuche es in einer Stunde noch einmal oder schreib mir direkt an dm@dimit.cc."
     }
   },
   "footer": {

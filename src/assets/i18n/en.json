@@ -137,7 +137,8 @@
     "toTop": "Back to top",
     "messages": {
       "success": "Thanks! Your message has been sent.",
-      "error": "Sorry — something went wrong. Please try again later."
+      "error": "Sorry — something went wrong. Please try again later.",
+      "tooMany": "You have already sent several messages in a short time. Please try again in an hour or email me directly at dm@dimit.cc."
     }
   },
   "footer": {

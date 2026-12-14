@@ -15,7 +15,7 @@
     </div>
 
     <!-- RIGHT: Form (3D Right) -->
-    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate
+    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" (focusin)="markStarted()" novalidate
           appAnimateOnScroll animationClass="is-visible">
       
       <!-- Name -->
@@ -54,6 +54,11 @@
         </span>
       </label>
 
+      <!-- Honeypot (spam protection): hidden for people and screen readers, bots often fill it -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" formControlName="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
       <!-- Privacy -->
       <div class="privacy">
         <label class="privacy__check">
@@ -82,6 +87,9 @@
       }
       @if (submitState === 'error') {
         <p class="formMsg formMsg--error">{{ 'contact.messages.error' | t }}</p>
+      }
+      @if (submitState === 'tooMany') {
+        <p class="formMsg formMsg--error">{{ 'contact.messages.tooMany' | t }}</p>
       }
     </form>
 
