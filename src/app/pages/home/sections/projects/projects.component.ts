@@ -34,7 +34,7 @@ export class ProjectsComponent {
       technologies: ['Angular', 'TypeScript', 'Firebase', 'Node.js', 'Docker'],
       liveUrl: 'https://dabubble.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/DABubbleNew',
-      imageUrl: 'assets/projects/dabubble.png',
+      imageUrl: 'assets/projects/dabubble.webp',
     },
     {
       id: 2,
@@ -44,7 +44,7 @@ export class ProjectsComponent {
       technologies: ['JavaScript', 'Firebase', 'n8n', 'Claude AI'],
       liveUrl: 'https://join.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/join-kanban',
-      imageUrl: 'assets/projects/join-kanban.png',
+      imageUrl: 'assets/projects/join-kanban.webp',
     },
     {
       id: 3,
@@ -54,7 +54,7 @@ export class ProjectsComponent {
       technologies: ['HTML', 'CSS', 'JavaScript'],
       liveUrl: 'https://pollo.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/el_pollo_final',
-      imageUrl: 'assets/projects/el-pollo-loco-game.png',
+      imageUrl: 'assets/projects/el-pollo-loco-game.webp',
     },
     // ---------- Backend ----------
     {
@@ -65,7 +65,7 @@ export class ProjectsComponent {
       technologies: ['Python', 'Django REST', 'PostgreSQL', 'Redis', 'Docker'],
       liveUrl: 'https://videoflix.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/videoflex',
-      imageUrl: 'assets/projects/videoflix.png',
+      imageUrl: 'assets/projects/videoflix.webp',
     },
     {
       id: 5,
@@ -75,7 +75,7 @@ export class ProjectsComponent {
       technologies: ['Python', 'Django', 'Django REST', 'REST API'],
       liveUrl: 'https://coderr.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/coderr-backend',
-      imageUrl: 'assets/projects/coderr.png',
+      imageUrl: 'assets/projects/coderr.webp',
     },
     {
       id: 6,
@@ -85,7 +85,7 @@ export class ProjectsComponent {
       technologies: ['Python', 'Django REST', 'Gemini AI', 'Whisper', 'Linux'],
       liveUrl: 'https://quizly.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/quizly-backend',
-      imageUrl: 'assets/projects/quizly.png',
+      imageUrl: 'assets/projects/quizly.webp',
     },
   ];
 

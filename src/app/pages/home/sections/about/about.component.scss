@@ -112,6 +112,7 @@
     z-index: 2;
     width: 100%;
     max-width: 420px;
+    height: auto; // keeps the ratio (img has width/height attributes against layout shift)
     display: block;
     border-radius: 24px;
     filter: grayscale(20%) contrast(1.05) saturate(1.1);
