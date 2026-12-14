@@ -14,6 +14,10 @@ on:
     branches: [main]
   workflow_dispatch: # allows a manual start in the "Actions" tab
 
+# The workflow only needs to read the repo (no writing to GitHub, no releases, ...)
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-dimit-cc
   cancel-in-progress: false
@@ -39,7 +43,9 @@ jobs:
         run: npm run build:prod # build + prerender + flatten sub pages (impressum.html, datenschutz.html)
 
       - name: Upload to Namecheap (FTPS)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        # pinned to the exact commit of v4.3.5: this action gets the FTP password,
+        # a tag could be moved to other code later, a commit SHA cannot
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ftp.dimit.cc
           username: autoupdate@dimit.cc
