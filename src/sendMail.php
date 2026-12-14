@@ -67,7 +67,9 @@ if (!is_array($data)) {
   exit;
 }
 
-$name = trim($data['name'] ?? '');
+// Name goes into the Reply-To header -> remove line breaks (and other control chars),
+// otherwise an attacker could inject extra headers like "Bcc:" (header injection / spam relay)
+$name = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)($data['name'] ?? '')));
 $email = trim($data['email'] ?? '');
 $message = trim($data['message'] ?? '');
 
