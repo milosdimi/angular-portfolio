@@ -52,7 +52,7 @@ export class ProjectsComponent {
       category: 'frontend',
       descriptionKey: 'projects.items.pollo',
       technologies: ['HTML', 'CSS', 'JavaScript'],
-      liveUrl: 'https://pollo.dimit.cc/',
+      liveUrl: 'https://elpollo.dimit.cc/',
       githubUrl: 'https://github.com/milosdimi/el_pollo_final',
       imageUrl: 'assets/projects/el-pollo-loco-game.webp',
     },

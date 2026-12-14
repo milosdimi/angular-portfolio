@@ -28,7 +28,7 @@ Deutsch: Milos Dimitrijevic ist Fullstack-Entwickler aus Kufstein (Tirol, Öster
 
 - [DABubble](https://dabubble.dimit.cc/): Slack-like team messenger with channels, direct messages and threads in real time, emoji reactions, search and file attachments. Angular, TypeScript, Firebase, Node.js, Docker. Code: https://github.com/milosdimi/DABubbleNew
 - [Join](https://join.dimit.cc/): Kanban project management tool with an AI ticket inbox – emails are turned into tickets automatically via n8n and Claude AI. JavaScript, Firebase. Code: https://github.com/milosdimi/join-kanban
-- [El Pollo Loco](https://pollo.dimit.cc/): Jump-and-run browser game in object-oriented JavaScript with canvas, collisions and an end boss. Code: https://github.com/milosdimi/el_pollo_final
+- [El Pollo Loco](https://elpollo.dimit.cc/): Jump-and-run browser game in object-oriented JavaScript with canvas, collisions and an end boss. Code: https://github.com/milosdimi/el_pollo_final
 
 ## Optional
 
