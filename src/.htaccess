@@ -1,3 +1,6 @@
+# Text files (robots.txt, llms.txt, sitemap.xml) contain umlauts -> always send them as UTF-8
+AddCharset UTF-8 .txt .xml
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

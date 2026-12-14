@@ -1,4 +1,22 @@
+# dimit.cc – everyone may crawl the portfolio, including AI search engines
+
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# AI crawlers, explicitly welcome (so AI search can find and cite this portfolio)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /api/
 
 Sitemap: https://dimit.cc/sitemap.xml
