@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -29,6 +29,10 @@ const GLOW_CYCLE = 9;
 })
 export class SkillsComponent {
   showGrowthHint = false;
+  /** Horizontal correction (px) so the growth hint never leaves the screen. */
+  hintShift = 0;
+
+  @ViewChild('growthHint') growthHint?: ElementRef<HTMLElement>;
 
   groups: SkillGroup[] = [
     {
@@ -65,6 +69,24 @@ export class SkillsComponent {
       ],
     },
   ];
+
+  /**
+   * Shows the growth hint centered above its tile, but pushes it back
+   * into the viewport if it would stick out left or right (e.g. first column on mobile).
+   */
+  openGrowthHint(): void {
+    const hint = this.growthHint?.nativeElement;
+    if (hint) {
+      const margin = 12;
+      const tile = hint.parentElement!.getBoundingClientRect();
+      const width = hint.offsetWidth;
+      const centeredLeft = tile.left + tile.width / 2 - width / 2;
+      const maxLeft = window.innerWidth - margin - width;
+      const clampedLeft = Math.min(Math.max(centeredLeft, margin), maxLeft);
+      this.hintShift = Math.round(clampedLeft - centeredLeft);
+    }
+    this.showGrowthHint = true;
+  }
 
   constructor() {
     // every tile gets its own random start -> icons light up in random order
