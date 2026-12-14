@@ -189,7 +189,7 @@
       "general": "General information",
       "logs": "Access data / server log files",
       "contact": "Contact",
-      "cookies": "Cookies",
+      "cookies": "Cookies and local storage",
       "purposes": "Purposes of processing",
       "rights": "Your rights",
       "authority": "Supervisory authority in Austria",
@@ -204,8 +204,8 @@
     "contact": "If you contact me by email or via the contact form, your details are processed to handle the request. Data is not shared without your consent.",
     "contactLegal": "Legal bases: Art. 6(1)(b) GDPR (pre-contractual measures/communication) and Art. 6(1)(f) GDPR (legitimate interest in efficient communication).",
     "contactRetention": "Retention for inquiries: generally up to 6 months, unless statutory obligations require otherwise.",
-    "cookies": "This website may use cookies. Cookies are small text files stored on your device that do not cause any harm. They help make the site more user-friendly.",
-    "cookiesControl": "You can configure your browser to inform you about the setting of cookies and allow this only on a case-by-case basis. Disabling cookies may restrict functionality.",
+    "cookies": "This website does not use cookies or any tracking or analytics services. To keep your chosen language (German/English) for your next visit, only this setting is stored in your browser's local storage (localStorage). This storage is technically necessary for the function you requested (Section 165 (3) Austrian Telecommunications Act 2021), contains no personal data and is not transmitted to me.",
+    "cookiesControl": "You can delete this entry at any time in your browser settings (clear site data). The website keeps working afterwards and will simply show the default language.",
     "purposes": {
       "0": "Handling your inquiries (contact form/email)",
       "1": "Technical operation, security and stability of the website",
@@ -225,11 +225,5 @@
     "links": "This website may contain links to external websites (e.g. GitHub, LinkedIn). When clicking a link, the privacy policies of the respective providers apply. I have no influence on their content or processing.",
     "retention": "Personal data is stored only as long as necessary for the respective purposes or as required by statutory retention obligations.",
     "changes": "I may update this privacy policy when needed (e.g. due to new features or legal changes). The current version on this page applies."
-  },
-  "cookie": {
-    "text": "This website uses only technically necessary cookies.",
-    "more": "More information can be found in the",
-    "privacy": "privacy policy",
-    "ok": "OK"
   }
 }

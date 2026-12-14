@@ -189,7 +189,7 @@
       "general": "Allgemeine Hinweise",
       "logs": "Zugriffsdaten / Server-Logfiles",
       "contact": "Kontaktaufnahme",
-      "cookies": "Cookies",
+      "cookies": "Cookies und lokale Speicherung",
       "purposes": "Zwecke der Verarbeitung",
       "rights": "Ihre Rechte",
       "authority": "Aufsichtsbehörde in Österreich",
@@ -204,8 +204,8 @@
     "contact": "Wenn Sie mich per E-Mail oder über das Kontaktformular kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet. Eine Weitergabe erfolgt nicht ohne Ihre Einwilligung.",
     "contactLegal": "Rechtsgrundlagen: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen/Kommunikation) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an effizienter Kommunikation).",
     "contactRetention": "Speicherdauer bei Anfragen: grundsätzlich bis zu 6 Monate, sofern keine gesetzlichen Pflichten entgegenstehen.",
-    "cookies": "Diese Website kann Cookies verwenden. Cookies sind kleine Textdateien, die auf Ihrem Endgerät gespeichert werden und keine Schäden verursachen. Sie helfen, das Angebot nutzerfreundlich zu gestalten.",
-    "cookiesControl": "Sie können Ihren Browser so einstellen, dass er Sie über das Setzen von Cookies informiert und Sie dies nur im Einzelfall erlauben. Bei Deaktivierung kann die Funktionalität der Website eingeschränkt sein.",
+    "cookies": "Diese Website verwendet keine Cookies und keine Tracking- oder Analyse-Dienste. Damit Ihre gewählte Sprache (Deutsch/Englisch) beim nächsten Besuch erhalten bleibt, wird nur diese Einstellung im lokalen Speicher Ihres Browsers (localStorage) abgelegt. Diese Speicherung ist für die von Ihnen gewünschte Funktion technisch erforderlich (§ 165 Abs. 3 TKG 2021), enthält keine personenbezogenen Daten und wird nicht an mich übertragen.",
+    "cookiesControl": "Sie können diesen Eintrag jederzeit über die Einstellungen Ihres Browsers löschen (Website-Daten löschen). Die Website funktioniert danach weiterhin, es wird dann die Standardsprache angezeigt.",
     "purposes": {
       "0": "Bearbeitung Ihrer Anfragen (Kontaktformular/E-Mail)",
       "1": "Technischer Betrieb, Sicherheit und Stabilität der Website",
@@ -225,11 +225,5 @@
     "links": "Diese Website kann Links zu externen Websites (z. B. GitHub, LinkedIn) enthalten. Beim Anklicken gelten die Datenschutzbestimmungen der jeweiligen Anbieter. Ich habe keinen Einfluss auf deren Inhalte und Verarbeitung.",
     "retention": "Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.",
     "changes": "Ich kann diese Datenschutzerklärung bei Bedarf anpassen (z. B. bei neuen Funktionen oder rechtlichen Änderungen). Es gilt die jeweils aktuelle Version auf dieser Seite."
-  },
-  "cookie": {
-    "text": "Diese Website verwendet ausschließlich technisch notwendige Cookies.",
-    "more": "Weitere Informationen finden Sie in der",
-    "privacy": "Datenschutzerklärung",
-    "ok": "OK"
   }
 }

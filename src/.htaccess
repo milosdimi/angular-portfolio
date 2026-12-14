@@ -1,6 +1,16 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # SSL certificate validation (AutoSSL / Let's Encrypt) must never be redirected
+  RewriteRule ^\.well-known/ - [L]
+
+  # One main domain for SEO: www.dimit.cc -> dimit.cc (301 = permanent)
+  RewriteCond %{HTTP_HOST} ^www\.dimit\.cc$ [NC]
+  RewriteRule ^(.*)$ https://dimit.cc/$1 [R=301,L]
+
+  # Angular routing (SPA): unknown paths -> index.html,
+  # real files and folders (e.g. /api/sendMail.php, /assets/...) are served directly
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
