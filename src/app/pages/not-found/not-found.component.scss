@@ -1,5 +1,6 @@
 .not-found {
   min-height: 100vh;
+  min-height: 100svh; /* fits the visible screen on phones (address bar) */
   box-sizing: border-box;
   display: grid;
   place-content: center;

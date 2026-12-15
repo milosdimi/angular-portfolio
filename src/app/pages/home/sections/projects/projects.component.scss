@@ -402,6 +402,7 @@ $t-fast: 120ms;
   padding: 48px 34px 34px;
   box-sizing: border-box;
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px); /* current visible height on phones */
   overflow: auto;
 
   box-shadow:
@@ -609,6 +610,7 @@ $t-fast: 120ms;
     padding: 64px 18px 24px;
     border-radius: 22px;
     max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
   }
 
   .modal__close {
