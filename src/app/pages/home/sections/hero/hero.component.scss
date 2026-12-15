@@ -1,5 +1,6 @@
 .hero {
   min-height: 100vh;
+  min-height: 100svh; /* real phones: 100vh ignores the browser address bar -> bottom was cut off */
   position: relative;
   display: grid;
   place-items: center;
