@@ -43,7 +43,7 @@
 |---|---|---|
 | DABubble — Team Messenger | [dabubble.dimit.cc](https://dabubble.dimit.cc) | [GitHub](https://github.com/milosdimi/DABubbleNew) |
 | Join — Kanban Board with AI ticket inbox | [join.dimit.cc](https://join.dimit.cc) | [GitHub](https://github.com/milosdimi/join-kanban) |
-| El Pollo Loco — Jump & Run | [pollo.dimit.cc](https://pollo.dimit.cc) | [GitHub](https://github.com/milosdimi/el_pollo_final) |
+| El Pollo Loco — Jump & Run | [pollo.dimit.cc](https://elpollo.dimit.cc) | [GitHub](https://github.com/milosdimi/el_pollo_final) |
 
 ### Backend
 
