@@ -45,6 +45,48 @@
     box-shadow 0.4s ease;
 }
 
+/* all questions lie on top of each other in the same grid cell:
+   the card is always as high as the longest answer, only the active one is visible */
+.card__stack {
+  flex: 1;
+  display: grid;
+}
+
+.card__slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+
+.card__slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__slide,
+  .card__slide.is-active {
+    transition: none;
+  }
+}
+
+.card__question {
+  margin: 0 0 12px;
+  padding-right: 48px; /* room for the "?" in the top right corner */
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
 .card__text {
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
@@ -66,15 +108,11 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
-.card__author {
+/* small category label, e.g. "Tech-Stack" */
+.card__tag {
   color: rgba(255, 255, 255, 0.85);
-  font-size: 16px;
+  font-size: 14px;
   white-space: nowrap;
-}
-
-/* desktop: "Name - Role" in one line */
-.card__role::before {
-  content: " - ";
 }
 
 .card__line {
@@ -109,21 +147,25 @@
     0 0 60px rgba(61, 207, 182, 0.25);
 }
 
+/* big "?" as decoration in the top right corner */
 .card__quote {
   position: absolute;
-  left: 22px;
-  top: 0px;
-  font-size: 92px;
+  right: 26px;
+  top: 14px;
+  font-size: 72px;
+  font-weight: 700;
   line-height: 1;
   color: rgba(255, 255, 255, 0.95);
-  opacity: 0.95;
-  transform: translateY(-8px);
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translateY(0);
   transition: transform 0.5s ease, color 0.3s ease;
 }
 
 .card--active:hover .card__quote {
-  transform: translateY(-12px) scale(1.1);
+  transform: translateY(-4px) scale(1.1);
   color: #3dcfb6;
+  opacity: 0.5;
 }
 
 
@@ -288,9 +330,14 @@
   }
 
   .card__quote {
-    left: 16px;
-    top: 6px;
-    font-size: 72px;
+    right: 18px;
+    top: 12px;
+    font-size: 56px;
+  }
+
+  .card__question {
+    font-size: 17px;
+    padding-right: 40px;
   }
 
   .card__text {
@@ -302,25 +349,6 @@
     gap: 12px;
   }
 
-  /* mobile: name and role on two lines -> nothing gets cut off */
-  .card__author {
-    font-size: 16px;
-    white-space: normal;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    line-height: 1.35;
-  }
-
-  .card__role {
-    font-size: 14px;
-    opacity: 0.8;
-  }
-
-  .card__role::before {
-    content: none;
-  }
 
   .refs__nav {
     margin-top: 20px;

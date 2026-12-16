@@ -85,19 +85,49 @@
       "quizly": "Macht aus YouTube-Videos ein Quiz: Das Backend lädt das Audio, transkribiert es lokal mit Whisper AI und lässt Gemini 10 Fragen erstellen. JWT-Login in HttpOnly-Cookies, gehostet auf meinem eigenen Ubuntu-Server (Nginx + Gunicorn)."
     }
   },
-  "references": {
-    "title": "Was meine Kolleg:innen über mich sagen",
-    "prev": "Vorherige Referenz",
-    "next": "Nächste Referenz",
-    "aria": "Referenzen",
-    "goto": "Gehe zu Referenz",
-    "items": {
-      "0": "Milos hat sich als zuverlässiger Gruppenpartner bewiesen. Seine technischen Fähigkeiten und sein proaktiver Ansatz waren entscheidend für den Erfolg unseres Projekts.",
-      "1": "Ich hatte das Glück, mit Milos in einem Gruppenprojekt zu arbeiten. Er blieb ruhig, fokussiert und sorgte dafür, dass unser Team gut aufgestellt war.",
-      "2": "Starke Kommunikation, saubere Umsetzung und ein gutes Gespür für UI/UX‑Details. Ich würde jederzeit wieder mit ihm arbeiten.",
-      "3": "Sehr strukturiert und zuverlässig. Milos hielt das Projekt auf Kurs und unterstützte das Team, wann immer es nötig war.",
-      "4": "Großes technisches Verständnis und schnelle Umsetzung. Milos liefert sauberen Code und kommuniziert klar."
-    }
+  "faq": {
+    "title": "Häufige Fragen",
+    "prev": "Vorherige Frage",
+    "next": "Nächste Frage",
+    "aria": "Häufige Fragen",
+    "goto": "Gehe zu Frage",
+    "items": [
+      {
+        "tag": "Profil",
+        "q": "Was macht ein Fullstack-Entwickler wie du?",
+        "a": "Ich entwickle Webanwendungen von Anfang bis Ende: im Frontend moderne Oberflächen mit Angular und TypeScript, im Backend REST-APIs mit Python, Django und Django REST Framework – bis zum Deployment auf dem eigenen Linux-Server."
+      },
+      {
+        "tag": "Tech-Stack",
+        "q": "Mit welchen Technologien arbeitest du?",
+        "a": "Im Frontend mit Angular, TypeScript und JavaScript, im Backend mit Python, Django REST Framework, PostgreSQL und Redis. Dazu kommen Docker, Linux (Nginx, Gunicorn), Git und n8n."
+      },
+      {
+        "tag": "Verfügbarkeit",
+        "q": "Bist du offen für Jobs oder Freelance-Projekte?",
+        "a": "Ja, für beides – eine Festanstellung genauso wie Freelance-Projekte. Am einfachsten erreichst du mich über das Kontaktformular oder per E-Mail."
+      },
+      {
+        "tag": "Arbeitsort",
+        "q": "Arbeitest du auch remote?",
+        "a": "Ja. Ich wohne in Kufstein in Tirol und arbeite gerne remote oder hybrid."
+      },
+      {
+        "tag": "Ausbildung",
+        "q": "Wo hast du deine Ausbildung gemacht?",
+        "a": "An der Developer Akademie, die ich mit dem Zertifikat als Fullstack Developer abgeschlossen habe. Dort habe ich Frontend- und Backend-Projekte allein und im Team umgesetzt."
+      },
+      {
+        "tag": "Arbeitsweise",
+        "q": "Wie arbeitest du im Team?",
+        "a": "In unseren Gruppenprojekten wie Join und DABubble haben wir nach Scrum gearbeitet, mit Git und Code-Reviews. Mir sind sauberer Code und klare Kommunikation wichtig."
+      },
+      {
+        "tag": "KI",
+        "q": "Setzt du auch KI in Projekten ein?",
+        "a": "Ja. Bei Join werden E-Mails per n8n und Claude AI automatisch zu Tickets. Bei Quizly wandelt Whisper YouTube-Videos in Text um, und Gemini erstellt daraus Quizfragen."
+      }
+    ]
   },
   "contact": {
     "label": "Kontakt",
