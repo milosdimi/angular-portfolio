@@ -1,68 +1,83 @@
-<section class="refs section" id="references">
+<section class="refs section" id="faq">
   <div class="container">
-    <h2 class="refs__title mono" appAnimateOnScroll animationClass="fade-up">{{ 'references.title' | t }}</h2>
+    <h2 class="refs__title mono" appAnimateOnScroll animationClass="fade-up">{{ 'faq.title' | t }}</h2>
 
+    <!-- autoplay pauses while the user hovers or uses the keyboard inside the carousel -->
+    <div class="refs__carousel" (mouseenter)="pause()" (mouseleave)="resume()" (focusin)="pause()"
+      (focusout)="resume()">
     <div class="refs__stage-wrap">
       <div class="refs__stage" appAnimateOnScroll animationClass="zoom-in">
-      <!-- left preview -->
+      <!-- left preview (decoration + button, text is hidden for screen readers) -->
       <article class="card card--side card--left" role="button" tabindex="0" (click)="prev()" (keyup.enter)="prev()"
-        (keyup.space)="prev()" [attr.aria-label]="'references.prev' | t">
-        <p class="card__text">{{ references[leftIndex].text | t }}</p>
-        <div class="card__footer">
-          <span class="card__line"></span>
-          <span class="card__author mono">
-            <span class="card__name">{{ references[leftIndex].author }}</span>
-            <span class="card__role">{{ references[leftIndex].role }}</span>
-          </span>
+        (keyup.space)="prev()" [attr.aria-label]="'faq.prev' | t">
+        <div class="card__stack" aria-hidden="true">
+          @for (item of items; track item; let i = $index) {
+          <div class="card__slide" [class.is-active]="i === leftIndex">
+            <p class="card__question">{{ item + '.q' | t }}</p>
+            <p class="card__text">{{ item + '.a' | t }}</p>
+            <div class="card__footer">
+              <span class="card__line"></span>
+              <span class="card__tag mono">{{ item + '.tag' | t }}</span>
+            </div>
+          </div>
+          }
         </div>
       </article>
 
-      <!-- active -->
+      <!-- active card: all questions stacked, only the current one is visible -> constant height -->
       <article class="card card--active">
-        <div class="card__quote" aria-hidden="true">&ldquo;</div>
+        <div class="card__quote" aria-hidden="true">?</div>
 
-        <p class="card__text">{{ references[activeIndex].text | t }}</p>
-
-        <div class="card__footer">
-          <span class="card__line"></span>
-          <span class="card__author mono">
-            <span class="card__name">{{ references[activeIndex].author }}</span>
-            <span class="card__role">{{ references[activeIndex].role }}</span>
-          </span>
+        <div class="card__stack">
+          @for (item of items; track item; let i = $index) {
+          <div class="card__slide" [class.is-active]="i === activeIndex">
+            <h3 class="card__question">{{ item + '.q' | t }}</h3>
+            <p class="card__text">{{ item + '.a' | t }}</p>
+            <div class="card__footer">
+              <span class="card__line"></span>
+              <span class="card__tag mono">{{ item + '.tag' | t }}</span>
+            </div>
+          </div>
+          }
         </div>
       </article>
 
       <!-- right preview -->
       <article class="card card--side card--right" role="button" tabindex="0" (click)="next()" (keyup.enter)="next()"
-        (keyup.space)="next()" [attr.aria-label]="'references.next' | t">
-        <p class="card__text">{{ references[rightIndex].text | t }}</p>
-        <div class="card__footer">
-          <span class="card__line"></span>
-          <span class="card__author mono">
-            <span class="card__name">{{ references[rightIndex].author }}</span>
-            <span class="card__role">{{ references[rightIndex].role }}</span>
-          </span>
+        (keyup.space)="next()" [attr.aria-label]="'faq.next' | t">
+        <div class="card__stack" aria-hidden="true">
+          @for (item of items; track item; let i = $index) {
+          <div class="card__slide" [class.is-active]="i === rightIndex">
+            <p class="card__question">{{ item + '.q' | t }}</p>
+            <p class="card__text">{{ item + '.a' | t }}</p>
+            <div class="card__footer">
+              <span class="card__line"></span>
+              <span class="card__tag mono">{{ item + '.tag' | t }}</span>
+            </div>
+          </div>
+          }
         </div>
       </article>
       </div>
     </div>
 
     <div class="refs__nav">
-      <button class="navBtn" type="button" (click)="prev()" [attr.aria-label]="'references.prev' | t">
+      <button class="navBtn" type="button" (click)="prev()" [attr.aria-label]="'faq.prev' | t">
         <span aria-hidden="true">&larr;</span>
       </button>
 
-      <div class="dots" role="tablist" [attr.aria-label]="'references.aria' | t">
-        @for (_ of references; track _.author; let i = $index) {
+      <div class="dots" role="tablist" [attr.aria-label]="'faq.aria' | t">
+        @for (item of items; track item; let i = $index) {
         <button type="button" class="dot"
           [class.is-active]="i === activeIndex" (click)="goTo(i)"
-          [attr.aria-label]="('references.goto' | t) + ' ' + (i + 1)"></button>
+          [attr.aria-label]="('faq.goto' | t) + ' ' + (i + 1)"></button>
         }
       </div>
 
-      <button class="navBtn" type="button" (click)="next()" [attr.aria-label]="'references.next' | t">
+      <button class="navBtn" type="button" (click)="next()" [attr.aria-label]="'faq.next' | t">
         <span aria-hidden="true">&rarr;</span>
       </button>
+    </div>
     </div>
   </div>
 </section>

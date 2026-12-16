@@ -30,6 +30,16 @@ Deutsch: Milos Dimitrijevic ist Fullstack-Entwickler aus Kufstein (Tirol, Öster
 - [Join](https://join.dimit.cc/): Kanban project management tool with an AI ticket inbox – emails are turned into tickets automatically via n8n and Claude AI. JavaScript, Firebase. Code: https://github.com/milosdimi/join-kanban
 - [El Pollo Loco](https://elpollo.dimit.cc/): Jump-and-run browser game in object-oriented JavaScript with canvas, collisions and an end boss. Code: https://github.com/milosdimi/el_pollo_final
 
+## FAQ
+
+- **What does a fullstack developer like you do?** I build web applications from start to finish: modern interfaces with Angular and TypeScript on the frontend, REST APIs with Python, Django and Django REST Framework on the backend – all the way to deployment on my own Linux server.
+- **Which technologies do you work with?** Angular, TypeScript and JavaScript on the frontend; Python, Django REST Framework, PostgreSQL and Redis on the backend. Plus Docker, Linux (Nginx, Gunicorn), Git and n8n.
+- **Are you open to jobs or freelance projects?** Yes, to both – a permanent position as well as freelance projects. The easiest way to reach me is the contact form or email.
+- **Do you also work remotely?** Yes. I live in Kufstein, Tyrol (Austria) and I am happy to work remotely or hybrid.
+- **Where did you get your training?** At the Developer Akademie, which I completed with a certificate as a Fullstack Developer. There I built frontend and backend projects on my own and in teams.
+- **How do you work in a team?** In our group projects such as Join and DABubble we worked with Scrum, Git and code reviews. Clean code and clear communication matter to me.
+- **Do you use AI in your projects?** Yes. In Join, emails are turned into tickets automatically via n8n and Claude AI. In Quizly, Whisper turns YouTube videos into text and Gemini creates quiz questions from it.
+
 ## Optional
 
 - [Legal notice (Impressum)](https://dimit.cc/impressum)

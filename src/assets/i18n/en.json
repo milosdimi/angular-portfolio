@@ -85,19 +85,49 @@
       "quizly": "Turns YouTube videos into quizzes: the backend downloads the audio, transcribes it locally with Whisper AI and lets Gemini write 10 questions. JWT login in HttpOnly cookies, hosted on my own Ubuntu server (Nginx + Gunicorn)."
     }
   },
-  "references": {
-    "title": "What my colleagues say about me",
-    "prev": "Previous reference",
-    "next": "Next reference",
-    "aria": "References",
-    "goto": "Go to reference",
-    "items": {
-      "0": "Milos has proven to be a reliable group partner. His technical skills and proactive approach were crucial to the success of our project.",
-      "1": "I had the good fortune of working with Milos in a group project. He stayed calm, focused, and made sure our team was set up for success.",
-      "2": "Strong communication, clean implementation, and a great sense for UI/UX details. I’d happily work with him again.",
-      "3": "Very structured and reliable. Milos helped keep the project on track and supported the team whenever needed.",
-      "4": "Great technical understanding and fast execution. Milos delivers clean code and communicates clearly."
-    }
+  "faq": {
+    "title": "Frequently asked questions",
+    "prev": "Previous question",
+    "next": "Next question",
+    "aria": "Frequently asked questions",
+    "goto": "Go to question",
+    "items": [
+      {
+        "tag": "Profile",
+        "q": "What does a fullstack developer like you do?",
+        "a": "I build web applications from start to finish: modern interfaces with Angular and TypeScript on the frontend, REST APIs with Python, Django and Django REST Framework on the backend – all the way to deployment on my own Linux server."
+      },
+      {
+        "tag": "Tech stack",
+        "q": "Which technologies do you work with?",
+        "a": "Angular, TypeScript and JavaScript on the frontend; Python, Django REST Framework, PostgreSQL and Redis on the backend. Plus Docker, Linux (Nginx, Gunicorn), Git and n8n."
+      },
+      {
+        "tag": "Availability",
+        "q": "Are you open to jobs or freelance projects?",
+        "a": "Yes, to both – a permanent position as well as freelance projects. The easiest way to reach me is the contact form or email."
+      },
+      {
+        "tag": "Location",
+        "q": "Do you also work remotely?",
+        "a": "Yes. I live in Kufstein, Tyrol (Austria) and I am happy to work remotely or hybrid."
+      },
+      {
+        "tag": "Education",
+        "q": "Where did you get your training?",
+        "a": "At the Developer Akademie, which I completed with a certificate as a Fullstack Developer. There I built frontend and backend projects on my own and in teams."
+      },
+      {
+        "tag": "Teamwork",
+        "q": "How do you work in a team?",
+        "a": "In our group projects such as Join and DABubble we worked with Scrum, Git and code reviews. Clean code and clear communication matter to me."
+      },
+      {
+        "tag": "AI",
+        "q": "Do you use AI in your projects?",
+        "a": "Yes. In Join, emails are turned into tickets automatically via n8n and Claude AI. In Quizly, Whisper turns YouTube videos into text and Gemini creates quiz questions from it."
+      }
+    ]
   },
   "contact": {
     "label": "Contact me",
