@@ -32,7 +32,8 @@
     "kicker": "Who I Am",
     "title": "About me",
     "text": "I'm a passionate fullstack developer: on the frontend I build modern, user-friendly interfaces with Angular, on the backend robust REST APIs with Python and Django – from the data model to deployment.",
-    "imageAlt": "Profile photo of Milos Dimitrijevic",
+    "imageAlt": "Profile photo of Milos Dimitrijevic (edited with AI)",
+    "aiNote": "Image edited with AI",
     "facts": {
       "location": "Kufstein, Tyrol – open to remote work",
       "mindset": "Curious, open to new technologies and continuous improvement",
