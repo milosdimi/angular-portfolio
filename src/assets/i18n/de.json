@@ -32,7 +32,8 @@
     "kicker": "Wer ich bin",
     "title": "Über mich",
     "text": "Ich bin ein leidenschaftlicher Fullstack-Entwickler: Im Frontend baue ich moderne, nutzerfreundliche Oberflächen mit Angular, im Backend robuste REST-APIs mit Python und Django – vom Datenmodell bis zum Deployment.",
-    "imageAlt": "Profilbild von Milos Dimitrijevic",
+    "imageAlt": "Profilbild von Milos Dimitrijevic (mit KI bearbeitet)",
+    "aiNote": "Bild mit KI bearbeitet",
     "facts": {
       "location": "Kufstein, Tirol – offen für Remote-Arbeit",
       "mindset": "Neugierig, offen für neue Technologien und kontinuierliche Weiterentwicklung",
