@@ -18,6 +18,12 @@ export class AnimateOnScrollDirective implements AfterViewInit, OnDestroy {
     // prerendering: no IntersectionObserver (the browser starts the animation later)
     if (!this.isBrowser) return;
 
+    // no IntersectionObserver (very old browsers, unit tests in jsdom): just show the element
+    if (typeof IntersectionObserver === 'undefined') {
+      this.renderer.addClass(this.el.nativeElement, this.animationClass);
+      return;
+    }
+
     const options = {
       root: null,
       rootMargin: '0px',

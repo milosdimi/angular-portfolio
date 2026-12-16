@@ -1,14 +1,14 @@
 import { Location, isPlatformBrowser } from '@angular/common';
-import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 
 @Component({
-  selector: 'app-privacy',
-  standalone: true,
-  imports: [TranslatePipe],
-  templateUrl: './privacy.component.html',
-  styleUrl: './privacy.component.scss',
+    selector: 'app-privacy',
+    imports: [TranslatePipe],
+    templateUrl: './privacy.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './privacy.component.scss'
 })
 export class PrivacyComponent implements OnInit {
   year = new Date().getFullYear();

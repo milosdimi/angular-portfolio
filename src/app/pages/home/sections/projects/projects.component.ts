@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
@@ -17,11 +17,11 @@ export interface Project {
 }
 
 @Component({
-  selector: 'app-projects',
-  standalone: true,
-  imports: [CommonModule, TranslatePipe, AnimateOnScrollDirective],
-  templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss',
+    selector: 'app-projects',
+    imports: [CommonModule, TranslatePipe, AnimateOnScrollDirective],
+    templateUrl: './projects.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent {
   projects: Project[] = [

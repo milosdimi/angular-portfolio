@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 
@@ -7,10 +7,10 @@ import { TranslatePipe } from '../../shared/i18n/translate.pipe';
  * with a real 404 status (see .htaccess -> ErrorDocument).
  */
 @Component({
-  selector: 'app-not-found',
-  standalone: true,
-  imports: [RouterLink, TranslatePipe],
-  templateUrl: './not-found.component.html',
-  styleUrl: './not-found.component.scss',
+    selector: 'app-not-found',
+    imports: [RouterLink, TranslatePipe],
+    templateUrl: './not-found.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './not-found.component.scss'
 })
 export class NotFoundComponent {}

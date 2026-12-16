@@ -1,7 +1,7 @@
-import { ApplicationConfig } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 import { routes } from './app.routes';
 
 /**
@@ -13,8 +13,11 @@ const isPrerenderedPage = typeof document !== 'undefined' && !!document.getEleme
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    // Angular 21+ is "zoneless" by default. This app relies on zone.js (e.g. FAQ autoplay with
+    // setInterval, contact form state after the HTTP answer) -> keep the classic change detection.
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(withFetch()),
-    ...(isPrerenderedPage ? [provideClientHydration()] : []),
+    ...(isPrerenderedPage ? [provideClientHydration(withNoIncrementalHydration())] : []),
   ],
 };

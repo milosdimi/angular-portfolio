@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -10,11 +10,11 @@ const GLYPHS = '01ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#$%&@<>/=+*';
 const randomGlyph = (): string => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
 @Component({
-  selector: 'app-hero',
-  standalone: true,
-  imports: [TranslatePipe, AnimateOnScrollDirective],
-  templateUrl: './hero.component.html',
-  styleUrl: './hero.component.scss',
+    selector: 'app-hero',
+    imports: [TranslatePipe, AnimateOnScrollDirective],
+    templateUrl: './hero.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './hero.component.scss'
 })
 export class HeroComponent implements OnInit, OnDestroy {
   /** i18n keys (hero.marquee.*) shown in the two marquee rows */

@@ -1,14 +1,14 @@
 import { Location, isPlatformBrowser } from '@angular/common';
-import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 
 @Component({
-  selector: 'app-impressum',
-  standalone: true,
-  imports: [TranslatePipe],
-  templateUrl: './imprint.component.html',
-  styleUrl: './imprint.component.scss',
+    selector: 'app-impressum',
+    imports: [TranslatePipe],
+    templateUrl: './imprint.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './imprint.component.scss'
 })
 export class ImpressumComponent implements OnInit {
   year = new Date().getFullYear();

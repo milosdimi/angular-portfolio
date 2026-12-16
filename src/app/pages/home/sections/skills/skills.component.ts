@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
 
@@ -21,11 +21,11 @@ type SkillGroup = {
 const GLOW_CYCLE = 9;
 
 @Component({
-  selector: 'app-skills',
-  standalone: true,
-  imports: [TranslatePipe, AnimateOnScrollDirective],
-  templateUrl: './skills.component.html',
-  styleUrl: './skills.component.scss',
+    selector: 'app-skills',
+    imports: [TranslatePipe, AnimateOnScrollDirective],
+    templateUrl: './skills.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './skills.component.scss'
 })
 export class SkillsComponent {
   showGrowthHint = false;

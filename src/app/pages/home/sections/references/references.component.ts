@@ -1,4 +1,4 @@
-import { Component, DestroyRef, afterNextRender, inject } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../../shared/i18n/translate.pipe';
 import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-on-scroll.directive';
@@ -12,11 +12,11 @@ import { AnimateOnScrollDirective } from '../../../../shared/directives/animate-
  * so each card is always as high as the longest answer -> the page does not jump while switching.
  */
 @Component({
-  selector: 'app-references',
-  standalone: true,
-  imports: [CommonModule, TranslatePipe, AnimateOnScrollDirective],
-  templateUrl: './references.component.html',
-  styleUrl: './references.component.scss',
+    selector: 'app-references',
+    imports: [CommonModule, TranslatePipe, AnimateOnScrollDirective],
+    templateUrl: './references.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './references.component.scss'
 })
 export class ReferencesComponent {
   /** i18n keys of the questions, e.g. "faq.items.0" (+ ".q" / ".a" / ".tag") */

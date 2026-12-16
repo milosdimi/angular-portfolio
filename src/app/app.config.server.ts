@@ -1,6 +1,6 @@
+import { provideServerRendering } from '@angular/ssr';
 import { ApplicationConfig, mergeApplicationConfig } from '@angular/core';
-import { provideClientHydration } from '@angular/platform-browser';
-import { provideServerRendering } from '@angular/platform-server';
+import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 import { appConfig } from './app.config';
 
 /** Browser config + server rendering (only used by the prerender build). */
@@ -8,7 +8,7 @@ const serverConfig: ApplicationConfig = {
   providers: [
     provideServerRendering(),
     // always on while prerendering -> writes the hydration data into the HTML
-    provideClientHydration(),
+    provideClientHydration(withNoIncrementalHydration()),
   ],
 };
 
